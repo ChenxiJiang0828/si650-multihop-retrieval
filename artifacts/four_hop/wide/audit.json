@@ -1,0 +1,143 @@
+{
+  "counts": {
+    "2": {
+      "questions": 1252,
+      "changed_set": 161,
+      "complete_gain": 67,
+      "complete_loss": 2,
+      "new_annotated_evidence_from_outside_old_pool": 11,
+      "answer_passage_gain": 66,
+      "answer_passage_loss": 3,
+      "f1_gain": 58,
+      "f1_loss": 10
+    },
+    "3": {
+      "questions": 760,
+      "changed_set": 177,
+      "complete_gain": 32,
+      "complete_loss": 1,
+      "new_annotated_evidence_from_outside_old_pool": 20,
+      "answer_passage_gain": 27,
+      "answer_passage_loss": 6,
+      "f1_gain": 36,
+      "f1_loss": 20
+    },
+    "4": {
+      "questions": 405,
+      "changed_set": 132,
+      "complete_gain": 5,
+      "complete_loss": 0,
+      "new_annotated_evidence_from_outside_old_pool": 18,
+      "answer_passage_gain": 10,
+      "answer_passage_loss": 7,
+      "f1_gain": 15,
+      "f1_loss": 7
+    },
+    "all": {
+      "questions": 2417,
+      "changed_set": 470,
+      "complete_gain": 104,
+      "complete_loss": 3,
+      "new_annotated_evidence_from_outside_old_pool": 49,
+      "answer_passage_gain": 103,
+      "answer_passage_loss": 16,
+      "f1_gain": 109,
+      "f1_loss": 37
+    }
+  },
+  "four_hop_missing_in_pool": {
+    "prior": {
+      "1": 135,
+      "3": 88,
+      "2": 131,
+      "0": 49,
+      "4": 2
+    },
+    "traced": {
+      "1": 144,
+      "3": 77,
+      "2": 126,
+      "0": 56,
+      "4": 2
+    }
+  },
+  "four_hop_cases_improved": [
+    {
+      "question": "Which has more national championships, university of the state having Fort Hill or university of the state whose primary was won by Edwards besides the state having Ted Wright Stadium?",
+      "prior_answer": "University of Georgia",
+      "traced_answer": "University of South Carolina",
+      "reference": "University of South Carolina",
+      "f1_delta": 0.4285714285714286,
+      "recovered_titles": [
+        "Clemson–South Carolina rivalry"
+      ],
+      "previous_supports": 1,
+      "traced_supports": 3,
+      "matched_searches": [
+        "How many national championships does Clemson University have?"
+      ]
+    },
+    {
+      "question": "Who won more national championships between the university that contains Fort Hill and the university of the state where Edwards won the primary besides the state where WSFN is located?",
+      "prior_answer": "University of North Carolina",
+      "traced_answer": "University of South Carolina",
+      "reference": "University of South Carolina",
+      "f1_delta": 0.25,
+      "recovered_titles": [
+        "Clemson–South Carolina rivalry"
+      ],
+      "previous_supports": 1,
+      "traced_supports": 2,
+      "matched_searches": [
+        "How many national championships did Clemson University win?"
+      ]
+    }
+  ],
+  "four_hop_cases_degraded": [
+    {
+      "question": "When did the town WLUJ is licensed in become the capital of the state where The Poor Boob's screenwriter was born?",
+      "prior_answer": "1839",
+      "traced_answer": "1792",
+      "reference": "1839",
+      "f1_delta": -1.0,
+      "recovered_titles": [
+        "Margaret Mayo (playwright)"
+      ],
+      "previous_supports": 3,
+      "traced_supports": 3,
+      "matched_searches": [
+        "Where was Margaret Mayo born?"
+      ]
+    },
+    {
+      "question": "A country's military branch, which in the US contains the Air Defense Artillery, was unprepared for the invasion of Hana Mandlikova's birth country. When was the word \"Slavs\" used in the national anthem of the unprepared country?",
+      "prior_answer": "1943–1992",
+      "traced_answer": "{\n  \"answer\": \"1939–1945, 1943–1992, 1992–2003\"\n",
+      "reference": "1943–1992",
+      "f1_delta": -0.6,
+      "recovered_titles": [
+        "Czechoslovakia"
+      ],
+      "previous_supports": 1,
+      "traced_supports": 2,
+      "matched_searches": [
+        "Hana Mandlikova birth country"
+      ]
+    },
+    {
+      "question": "There exists a country A that forms a boundary between Thailand and the country containing the Khong District. How were the people that the Ajuran Empire declared independence from by minting coins expelled from country A?",
+      "prior_answer": "by the Portuguese",
+      "traced_answer": "maritime trade routes",
+      "reference": "The dynasty regrouped and defeated the Portuguese",
+      "f1_delta": -0.2857142857142857,
+      "recovered_titles": [
+        "Ottoman Empire"
+      ],
+      "previous_supports": 1,
+      "traced_supports": 2,
+      "matched_searches": [
+        "Who did the Ajuran Empire declare independence from?"
+      ]
+    }
+  ]
+}

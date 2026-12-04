@@ -1,0 +1,13 @@
+dev: 2417 questions, ('hybrid2-coverage',), 7.8s
+dev: encoded and ranked 2417 queries in 5.4s
+dev: encoded 14,502 dense search states in 1.3s
+dev: 2417 questions, ('legacy', 'both'), 16.6s
+{'rows': 2417, 'needed_pairs': 239481, 'new_pairs': 93906, 'reused_pairs': 145575, 'methods': ('legacy', 'both')}
+{}
+legacy:paired {'questions': 2417, 'complete': 0.16590815059991731, 'recall': 0.5136877672045236, 'f1': 0.33724631304274943, 'conditional': 0.48139255702280914}
+legacy:listwise {'questions': 2417, 'complete': 0.17170045510964013, 'recall': 0.5125729784397548, 'f1': 0.33614958418433205, 'conditional': 0.49819927971188477}
+legacy:context {'questions': 2417, 'complete': 0.17804440766790797, 'recall': 0.5244563968188288, 'f1': 0.34427544750258277, 'conditional': 0.5166066426570629}
+both:paired {'questions': 2417, 'complete': 0.17528616742518266, 'recall': 0.5352480117684904, 'f1': 0.35306077103759614, 'conditional': 0.44596491228070173}
+both:listwise {'questions': 2417, 'complete': 0.17638946352227283, 'recall': 0.530352135337653, 'f1': 0.3492506780673873, 'conditional': 0.44877192982456143}
+both:context {'questions': 2417, 'complete': 0.21762515515101374, 'recall': 0.5497057877074416, 'f1': 0.36050692515317573, 'conditional': 0.5536842105263158}
+LITERATURE_OFFICIAL_EVALUATION_COMPLETE

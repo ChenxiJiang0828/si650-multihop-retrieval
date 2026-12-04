@@ -1,0 +1,6 @@
+{
+  "questions": 2417,
+  "recomputed": 2096,
+  "passage_token_cap": 384,
+  "retrieval": "~/si650_evidence_sets_20261124_frontier/artifacts/retrieval/relation_matched/dev.relation_blend.17.jsonl"
+}

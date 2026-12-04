@@ -1,0 +1,35 @@
+{
+  "models": [
+    "qwen8b/short"
+  ],
+  "results": {
+    "all": {
+      "questions": 360,
+      "former_f1": 0.3452932098765432,
+      "oracle_best_answer_f1": 0.4209471595655806,
+      "gold_answer_appears": 0.5138888888888888,
+      "complete_evidence": 0.2777777777777778
+    },
+    "2": {
+      "questions": 204,
+      "former_f1": 0.354014939309057,
+      "oracle_best_answer_f1": 0.4443121693121693,
+      "gold_answer_appears": 0.5049019607843137,
+      "complete_evidence": 0.4362745098039216
+    },
+    "3": {
+      "questions": 116,
+      "former_f1": 0.3640462506841817,
+      "oracle_best_answer_f1": 0.4301835767579869,
+      "gold_answer_appears": 0.5258620689655172,
+      "complete_evidence": 0.07758620689655173
+    },
+    "4": {
+      "questions": 40,
+      "former_f1": 0.24642857142857144,
+      "oracle_best_answer_f1": 0.275,
+      "gold_answer_appears": 0.525,
+      "complete_evidence": 0.05
+    }
+  }
+}

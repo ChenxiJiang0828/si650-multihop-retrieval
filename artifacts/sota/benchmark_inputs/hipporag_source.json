@@ -1,0 +1,30 @@
+{
+  "commit": "d5c8329422e0a0b834a15874545cb6a74b4f9b26",
+  "files": [
+    [
+      "musique.json",
+      "https://raw.githubusercontent.com/OSU-NLP-Group/HippoRAG/d5c8329422e0a0b834a15874545cb6a74b4f9b26/reproduce/dataset/musique.json",
+      1000,
+      "98ed4e21d3076532f6388d42320fb809599c63a0d8dffca8ece5e41922be6b46",
+      [
+        "id",
+        "paragraphs",
+        "question",
+        "question_decomposition",
+        "answer",
+        "answer_aliases",
+        "answerable"
+      ]
+    ],
+    [
+      "musique_corpus.json",
+      "https://raw.githubusercontent.com/OSU-NLP-Group/HippoRAG/d5c8329422e0a0b834a15874545cb6a74b4f9b26/reproduce/dataset/musique_corpus.json",
+      11656,
+      "73157a03ce3f0b1a5673dd5dc12bb970c24976dbffc688af9eecdd758c97ffcb",
+      [
+        "title",
+        "text"
+      ]
+    ]
+  ]
+}

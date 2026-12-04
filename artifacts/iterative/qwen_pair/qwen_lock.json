@@ -1,0 +1,33 @@
+{
+  "chosen": "blend",
+  "cohort": "revision calibration",
+  "rule": "macro hop Complete@5, with overall Complete@5 at least the reference",
+  "eligible": [
+    "reference",
+    "qwen_only",
+    "blend",
+    "qwen_guided"
+  ],
+  "priorities": {
+    "reference": [
+      0.15623263342999222,
+      0.23872387238723874,
+      0.5830735851362917
+    ],
+    "qwen_only": [
+      0.1570921985815603,
+      0.24917491749174916,
+      0.5898423175650896
+    ],
+    "blend": [
+      0.17775615569452696,
+      0.2631096442977632,
+      0.6023255103288103
+    ],
+    "qwen_guided": [
+      0.17616202199474396,
+      0.2654932159882656,
+      0.6020963207431851
+    ]
+  }
+}

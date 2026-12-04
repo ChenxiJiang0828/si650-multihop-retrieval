@@ -1,0 +1,9 @@
+{
+  "rows": 1818,
+  "needed_pairs": 109080,
+  "new_pairs": 8641,
+  "reused_pairs": 100439,
+  "methods": [
+    "both"
+  ]
+}

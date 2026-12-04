@@ -1,0 +1,24 @@
+{
+  "policies": {
+    "strong_joint": [
+      "all",
+      "three_quarters",
+      "half",
+      "quarter"
+    ],
+    "joint": [
+      "all",
+      "three_quarters",
+      "half",
+      "quarter"
+    ],
+    "independent": [
+      "all",
+      "three_quarters",
+      "half",
+      "quarter"
+    ]
+  },
+  "questions": 1818,
+  "reader_calls": 2044
+}

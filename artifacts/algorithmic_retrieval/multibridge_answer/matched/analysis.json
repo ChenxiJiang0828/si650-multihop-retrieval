@@ -1,0 +1,50 @@
+{
+  "counts": {
+    "changed": 399,
+    "f1_increase": 77,
+    "f1_decrease": 39,
+    "recovered_from_outside_old_pool": 41,
+    "complete_added": 71,
+    "complete_lost": 8
+  },
+  "examples": [
+    {
+      "hop": 4,
+      "query": "What is the name of the child of the Italian navigator who sailed for England and explored the east coast of the continent Francisco Vázquez' birthplace is located?",
+      "searches": [
+        "Who is the child of John Cabot?"
+      ],
+      "before": "John Cabot",
+      "after": "Sebastian Cabot",
+      "new_support_titles": [
+        "Sebastian Cabot (explorer)"
+      ]
+    },
+    {
+      "hop": 3,
+      "query": "What label was bought by the company which, along with ABC and the network which hosts Westinghouse Playhouse, is the other major broadcaster based in NY?",
+      "searches": [
+        "Which network hosts Westinghouse Playhouse?",
+        "What label was bought by the Columbia Broadcasting System?"
+      ],
+      "before": "NHL on ABC",
+      "after": "Oriole Records",
+      "new_support_titles": [
+        "Sony Music"
+      ]
+    },
+    {
+      "hop": 3,
+      "query": "What was the form of the language where the last name Sylvester originates, used in the era of the man crowned Emperor of the Romans in 800, later known as?",
+      "searches": [
+        "What was the form of the language used in the era of Charlemagne later known as?",
+        "What was the form of the language used in the Middle Ages later known as?"
+      ],
+      "before": "Classical Latin",
+      "after": "Medieval Latin",
+      "new_support_titles": [
+        "Middle Ages"
+      ]
+    }
+  ]
+}

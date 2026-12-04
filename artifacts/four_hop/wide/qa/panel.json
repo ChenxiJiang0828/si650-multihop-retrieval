@@ -1,0 +1,6 @@
+{
+  "questions": 2417,
+  "recomputed": 470,
+  "passage_token_cap": 384,
+  "retrieval": "~/si650_evidence_sets_20261202_fourhop/artifacts/wide/dev.strong_joint.17.jsonl"
+}

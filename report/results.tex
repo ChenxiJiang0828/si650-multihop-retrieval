@@ -1,0 +1,197 @@
+% Generated from the Voyager results.
+
+\renewcommand{\ResultAbstract}{%
+Voyager reproduces BM25 at 7.16\% Complete@5. The selected pipeline provides complete pools for 44.56\% of questions and complete candidate sets for 29.91\%. Cell D reaches 16.48\% Complete@5 across three seeds. In the mixed-negative condition, the joint effect is +1.01 percentage points. The mixed-negative effect within joint scoring is +0.26 points.
+}
+
+\renewcommand{\RetrievalResults}{%
+The tuning rule selects two-round hybrid retrieval. This variant proposes a complete set for 937 of 1,974 eligible 2- and 3-hop tune questions. Table~\ref{tab:retrieval} reports the full tune and dev cohorts. On dev, the common list's frozen passage-scoring slot changes set coverage from 28.26\% to 29.91\%.
+
+\begin{table}[H]
+\centering\small
+\caption{Pilot and held-out candidate coverage (\%), before reserving the frozen passage-scoring slot.}
+\label{tab:retrieval}
+\begin{tabular}{lrrrrr}
+\toprule
+Retriever & Tune pool & Tune set 16 & Tune set 32 & Dev pool & Dev set 32\\
+\midrule
+BM25 & 40.71 & 29.67 & 32.43 & 23.71 & 15.72\\
+Dense, one round & 41.10 & 29.72 & 32.68 & 25.94 & 17.09\\
+Hybrid, one round & 49.68 & 34.15 & 39.13 & 31.11 & 19.98\\
+Sparse, two rounds & 52.49 & 38.29 & 41.60 & 37.57 & 25.16\\
+Sparse, four rounds & 49.58 & 37.65 & 40.32 & 35.79 & 24.00\\
+Hybrid, two rounds & 59.78 & 41.74 & 46.38 & 44.56 & 28.26\\
+Hybrid, four rounds & 57.86 & 40.51 & 44.85 & 42.86 & 27.51\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The shared list contains at least one complete set for 723 questions. The pool contains all supports for 1,077, leaving 354 questions that the set generator could potentially recover.
+
+\begin{table}[H]
+\centering\small
+\caption{Final candidate ceilings and disjoint failure counts.}
+\label{tab:ceilings}
+\begin{tabular}{lrrrrr}
+\toprule
+Hop & Questions & Pool (\%) & Set (\%) & Pool misses & Set misses\\
+\midrule
+All & 2417 & 44.56 & 29.91 & 1340 & 354\\
+2-hop & 1252 & 62.38 & 50.08 & 471 & 154\\
+3-hop & 760 & 36.05 & 12.24 & 486 & 181\\
+4-hop & 405 & 5.43 & 0.74 & 383 & 19\\
+\bottomrule
+\end{tabular}
+\end{table}
+}
+
+\renewcommand{\RankingResults}{%
+\begin{table}[H]
+\centering\small
+\caption{Full-dev evidence results (\%). Conditional selection uses the shared set ceiling. Seed SD is in percentage points.}
+\label{tab:main}
+\begin{tabular}{lrrrrr}
+\toprule
+System & Complete & Recall & Support F1 & Conditional & Seed SD\\
+\midrule
+BM25 & 7.16 & 39.20 & 25.65 & -- & --\\
+Selected pool rank & 11.21 & 44.21 & 28.87 & 37.48 & --\\
+Frozen passage scoring & 15.31 & 48.97 & 31.99 & 51.18 & --\\
+A Independent, regular & 15.65 & 50.67 & 33.28 & 52.33 & 0.10\\
+B Independent, mixed & 15.47 & 50.26 & 32.99 & 51.73 & 0.50\\
+C Joint, regular & 16.22 & 50.89 & 33.43 & 54.22 & 0.83\\
+D Joint, mixed & 16.48 & 51.09 & 33.58 & 55.09 & 0.23\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Joint scoring changes Complete@5 by +0.57 points with regular negatives and +1.01 points with mixed negatives. The interval for joint scoring with mixed negatives is [+0.17, +1.87] points. The mixture changes the joint score by +0.26 points (95\% interval [-0.28, +0.80]). The interval for the factorial interaction is [-0.19, +1.04] points. D changes Complete@5 by +1.17 points relative to frozen passage scoring (95\% interval [+0.23, +2.20]).
+
+\begin{table}[H]
+\centering\small
+\caption{Paired source-component bootstrap differences in percentage points.}
+\label{tab:contrasts}
+\begin{tabular}{lrrrr}
+\toprule
+Contrast & Complete & 95\% interval & Recall & 95\% interval\\
+\midrule
+C minus A & +0.57 & [-0.16, +1.37] & +0.22 & [-0.30, +0.77]\\
+B minus A & -0.18 & [-0.51, +0.16] & -0.41 & [-0.65, -0.15]\\
+D minus C & +0.26 & [-0.28, +0.80] & +0.20 & [-0.17, +0.55]\\
+D minus B & +1.01 & [+0.17, +1.87] & +0.83 & [+0.31, +1.34]\\
+Interaction & +0.44 & [-0.19, +1.04] & +0.61 & [+0.17, +1.02]\\
+D minus frozen & +1.17 & [+0.23, +2.20] & +2.12 & [+1.25, +3.01]\\
+D minus BM25 & +9.32 & [+7.49, +11.49] & +11.89 & [+10.20, +13.70]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Complete@5 and Support Recall@5 by hop (\%).}
+\label{tab:hop}
+\begin{tabular}{lrrr}
+\toprule
+System & 2-hop & 3-hop & 4-hop\\
+\midrule
+BM25 & 13.42 / 46.53 & 0.66 / 35.39 & 0.00 / 23.70\\
+Frozen passage scoring & 26.20 / 57.51 & 5.53 / 47.50 & 0.00 / 25.31\\
+A Independent, regular & 26.46 / 58.25 & 6.18 / 49.93 & 0.00 / 28.62\\
+B Independent, mixed & 26.41 / 57.89 & 5.70 / 49.68 & 0.00 / 27.78\\
+C Joint, regular & 27.50 / 58.35 & 6.18 / 50.48 & 0.16 / 28.58\\
+D Joint, mixed & 27.98 / 58.43 & 6.14 / 50.94 & 0.33 / 28.70\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Allowing A and B to choose any five passages in the same pool gives 15.53\% and 15.50\% Complete@5. The frozen cross-encoder cached 353,192 query-passage pairs. The token cap truncated 832 of 6,404 encoded dev support pairs. Both ranking heads have 182,017 parameters. Regular replacements have a median absolute log-length ratio of 0.074, and one-support replacements have 0.074. Local annotated non-supports supply 37.11\% and 38.08\% of replacements, respectively.
+
+\begin{table}[H]
+\centering\small
+\caption{Voyager RTX 2080 Ti cost. Head timing uses cached features and batched full-dev scoring.}
+\label{tab:cost}
+\begin{tabular}{lrrr}
+\toprule
+Cell & Run wall s & Peak train MiB & Head ms/query\\
+\midrule
+A & 13.9 & 394 & 0.039\\
+B & 13.7 & 395 & 0.040\\
+C & 15.1 & 354 & 0.035\\
+D & 14.9 & 354 & 0.036\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On 96 sampled dev questions with warmed indexes and checkpoints, median end-to-end latency is 76.7 ms for A and 76.5 ms for D. Their 95th percentiles are 91.6 and 91.4 ms. Each question scores 32 sets. The pair encoder sees a median of 7,661 input tokens across 60 question-passage pairs.
+}
+
+\renewcommand{\DiagnosticResults}{%
+For controlled one-passage omissions, D changes paired preference accuracy over C by +0.41 points for intermediate supports (95\% interval [-0.13, +0.96]) and +4.23 points for terminal supports (95\% interval [+2.80, +5.74]). These pairs share four passages and begin from an annotated complete set, so the preference task isolates sensitivity to the substitution.
+
+\begin{table}[H]
+\centering\small
+\caption{Preference for the complete set over each matched omission (\%). Ties count as half.}
+\label{tab:diagnostic}
+\begin{tabular}{lrrrr}
+\toprule
+Cell & Middle & Terminal & 4-hop middle & 4-hop terminal\\
+\midrule
+A & 86.31 & 72.29 & 74.24 & 67.57\\
+B & 83.93 & 68.56 & 68.40 & 63.46\\
+C & 87.40 & 76.91 & 75.06 & 74.24\\
+D & 87.82 & 81.15 & 74.07 & 80.99\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 2- and 3-hop-only model differs from the size-matched all-hop model by +0.00 points on four-hop Complete@5 (95\% interval [+0.00, +0.00]). Both face a four-hop set ceiling of 0.74\%, or 3 questions. The low absolute success rate limits the resolution of this comparison.
+
+\begin{table}[H]
+\centering\small
+\caption{Three-seed hop transfer on the 405 official four-hop questions (\%).}
+\label{tab:transfer}
+\begin{tabular}{lrrrr}
+\toprule
+D fitting cohort & Questions & Complete & Recall & Conditional\\
+\midrule
+2- and 3-hop only & 5646 & 0.33 & 28.09 & 44.44\\
+Size-matched all hops & 5646 & 0.33 & 28.27 & 44.44\\
+\bottomrule
+\end{tabular}
+\end{table}
+}
+
+\renewcommand{\ReaderResults}{%
+The frozen reader processes 9,529 distinct question-set inputs in hash order, using a 148-token cap per passage and greedy decoding with up to 16 new tokens. D changes Answer F1 by +0.56 points relative to C (95\% interval [-0.06, +1.20]). The comparison uses a single retrieval seed.
+
+\begin{table}[H]
+\centering\small
+\caption{Fixed-reader answer scores (\%), using retrieval seed 17 on all official dev questions.}
+\label{tab:reader}
+\begin{tabular}{lrrrr}
+\toprule
+Evidence system & EM & Answer F1 & 4-hop EM & 4-hop F1\\
+\midrule
+BM25 & 8.56 & 15.51 & 5.19 & 12.68\\
+Selected pool rank & 10.10 & 17.05 & 4.69 & 12.10\\
+Frozen passage scoring & 12.37 & 20.05 & 5.19 & 11.40\\
+A Independent, regular & 12.00 & 19.95 & 5.19 & 11.36\\
+B Independent, mixed & 11.38 & 19.38 & 4.94 & 10.90\\
+C Joint, regular & 12.04 & 20.04 & 5.19 & 12.34\\
+D Joint, mixed & 12.54 & 20.60 & 5.19 & 11.98\\
+\bottomrule
+\end{tabular}
+\end{table}
+}
+
+\renewcommand{\CaseResults}{%
+\textbf{D recovers a support.} For the 2-hop question \lq\lq In which state is Póvoa de Santa Iria's municipality located?\rq\rq\ the shared list contains 3 complete sets. Seed-17 A omits evidence from Vila Franca de Xira.
+
+\textbf{A recovers a support.} For the 2-hop question \lq\lq What record label is the performer of Almost Made Ya signed to?\rq\rq\ the shared list contains 4 complete sets. Seed-17 D omits evidence from Kinfolk (album).
+
+\textbf{Set generation leaves a gap.} For the 2-hop question \lq\lq In which borough was Callum McManaman born?\rq\rq\ the shared list contains 0 complete sets. Seed-17 A omits evidence from Whiston, Merseyside. Seed-17 D omits evidence from Whiston, Merseyside.
+}
+
+\renewcommand{\ConclusionResults}{%
+The five-passage experiment identifies 1,340 dev questions missing at least one support from the pool and 354 more with coverage in the pool but no complete proposed set. Within the fixed candidates, the mixed-negative joint model changes Complete@5 by +1.01 points relative to its independent counterpart and +0.26 points relative to regular joint training, with the latter interval spanning zero. The controlled ablation and reader outcomes give separate estimates of annotated support coverage and answer accuracy.
+}

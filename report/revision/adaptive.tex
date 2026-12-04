@@ -1,0 +1,57 @@
+\subsection{Calibrated Evidence Repair and Answering}
+\label{sec:adaptive}
+On the 1,818 calibration questions, the planner proposes a grounded follow-up
+on 1,223. Complete Pool@60 rises from 50.77\% to 57.59\%. Complete@5 rises from
+26.31\% to 28.88\% with the existing blend and to 29.30\% with the anchor
+bonus. The latter wins the mean per-hop calibration rule with a guard on
+overall completeness. Both assessment cohorts were used in earlier project
+experiments and are replayed with these choices frozen.
+
+\begin{table}[H]
+\centering\small
+\caption{Paired replays on the 101,958-passage corpus. The two answer rows
+compare the earlier pipeline with both changes at seed 17. Complete@5
+averages three retrieval seeds. Intervals resample source groups.}
+\label{tab:adaptive}
+\begin{tabular}{llrrr}
+\toprule
+Cohort & Outcome & Prior (\%) & Updated (\%) & Points [95\% interval] \\
+\midrule
+Internal assessment & Complete@5 & 27.54 & 32.78 & +5.24 [+2.73, +8.74] \\
+Official development & Complete@5 & 23.13 & 26.82 & +3.70 [+2.74, +4.84] \\
+Internal assessment & Answer F1 & 28.92 & 30.63 & +1.72 [$-0.76$, +4.60] \\
+Official development & Answer F1 & 22.79 & 26.91 & +4.12 [+0.80, +6.94] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On official development, Recall@5 rises from 56.57\% to 58.85\%.
+The repaired evidence with the original reader yields 24.72\% F1. The
+adapted reader with the previous evidence yields 24.42\% F1. Their
+combination reaches 26.91\% F1 and 18.82\% exact match. On the internal
+assessment, the repair-only and adaptation-only F1 scores are 30.40\%
+and 29.50\%. The additional search is used on 1,542 of 2,417 official
+development questions. It requires one planning call per question and
+another scoring pass for the repaired pools.
+
+With the earlier five passages fixed on the official development questions,
+the first adapter checkpoint raises F1 from 22.79\% to 24.42\% on the
+101,958-passage index and from 26.56\% to 29.11\% on the development-only index.
+Both paired intervals span zero. On calibration, its answer F1 increase is
+6.27 points on questions with all required paragraphs in the context and
+0.07 points on the other questions. The groups can also differ in difficulty.
+On the development-only index, the earlier retriever's Recall@5 was
+62.52\%, versus FACTA's 58.60\% on the comparable question and corpus scope.
+At that stage the adapted reader's F1 trails FACTA's 37.30\%
+system result by 8.19 points~\cite{facta}.
+
+With the same five passages, the 4B rationale reader reaches 31.98\% F1
+on calibration but 26.31\% on the official repaired evidence, where the
+adapted FLAN reader reaches 26.91\%. After that replay, we screen fallback
+rules on calibration. The text-match rule reaches 33.93\% there and is
+then replayed on official development. It accepts the 4B answer for
+1,144 of 2,417 questions and reaches 30.32\% F1 and 21.97\% exact match.
+The same-evidence F1 gain is +3.41 points (paired interval [+1.74, +5.14]).
+The full pipeline gain over the original wide-corpus system is +7.53
+points ([+4.28, +10.30]). This diagnostic replay uses both readers and
+a 96-token generation cap for the 4B model.

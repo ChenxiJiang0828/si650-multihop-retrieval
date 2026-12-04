@@ -1,0 +1,26 @@
+{
+  "all": {
+    "questions": 2417,
+    "answer_visible_148": 1295,
+    "answer_visible_full": 1419,
+    "bare_truncation_loss": 124
+  },
+  "2": {
+    "questions": 1252,
+    "answer_visible_148": 770,
+    "answer_visible_full": 815,
+    "bare_truncation_loss": 45
+  },
+  "3": {
+    "questions": 760,
+    "answer_visible_148": 404,
+    "answer_visible_full": 463,
+    "bare_truncation_loss": 59
+  },
+  "4": {
+    "questions": 405,
+    "answer_visible_148": 121,
+    "answer_visible_full": 141,
+    "bare_truncation_loss": 20
+  }
+}

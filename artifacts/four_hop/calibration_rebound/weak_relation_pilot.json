@@ -1,0 +1,66 @@
+{
+  "thresholds": {
+    "-1.0": {
+      "all": {
+        "questions": 1818,
+        "new_paragraphs": 99,
+        "base_complete": 1173,
+        "updated_complete": 1177,
+        "only_before": 0,
+        "only_after": 4,
+        "new_annotated_paragraphs": 8
+      },
+      "4": {
+        "questions": 188,
+        "new_paragraphs": 13,
+        "base_complete": 65,
+        "updated_complete": 66,
+        "only_before": 0,
+        "only_after": 1,
+        "new_annotated_paragraphs": 1
+      }
+    },
+    "-2.0": {
+      "all": {
+        "questions": 1818,
+        "new_paragraphs": 242,
+        "base_complete": 1173,
+        "updated_complete": 1188,
+        "only_before": 0,
+        "only_after": 15,
+        "new_annotated_paragraphs": 23
+      },
+      "4": {
+        "questions": 188,
+        "new_paragraphs": 37,
+        "base_complete": 65,
+        "updated_complete": 67,
+        "only_before": 0,
+        "only_after": 2,
+        "new_annotated_paragraphs": 3
+      }
+    },
+    "-4.0": {
+      "all": {
+        "questions": 1818,
+        "new_paragraphs": 600,
+        "base_complete": 1173,
+        "updated_complete": 1199,
+        "only_before": 0,
+        "only_after": 26,
+        "new_annotated_paragraphs": 39
+      },
+      "4": {
+        "questions": 188,
+        "new_paragraphs": 88,
+        "base_complete": 65,
+        "updated_complete": 68,
+        "only_before": 0,
+        "only_after": 3,
+        "new_annotated_paragraphs": 6
+      }
+    }
+  },
+  "maximum_additions": 4,
+  "protocol": "protect incumbent sets and visible verified anchors"
+}

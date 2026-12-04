@@ -1,0 +1,48 @@
+{
+  "changed_set_counts": {
+    "sets_changed": 71,
+    "complete_added": 10,
+    "complete_lost": 0,
+    "f1_up": 17,
+    "f1_down": 7,
+    "f1_equal": 47
+  },
+  "corrected_examples": [
+    {
+      "id": "3hop1__84887_538202_84283",
+      "hop": 3,
+      "question": "Who is the owner of the record label that the singer of I just got started lovin you belongs to?",
+      "search": "Who is the owner of Warner Bros. Records?",
+      "before": "Warner Bros. Records",
+      "after": "Warner Music Group",
+      "gold": "Warner Music Group",
+      "new_support_titles": [
+        "Warner Records"
+      ]
+    },
+    {
+      "id": "3hop1__337705_132457_47686",
+      "hop": 3,
+      "question": "Where do Greyhound buses leave from in the city where the band that recorded the album Never Too Loud formed?",
+      "search": "Where do Greyhound buses leave from in Toronto?",
+      "before": "Toronto",
+      "after": "Toronto Coach Terminal",
+      "gold": "Toronto Coach Terminal",
+      "new_support_titles": [
+        "Toronto Coach Terminal"
+      ]
+    },
+    {
+      "id": "3hop1__145427_106426_77199",
+      "hop": 3,
+      "question": "When did the USA declare war on the country that produced The Longest Night in the city where You Wenhui was born?",
+      "search": "When did the USA declare war on Japan?",
+      "before": "1942",
+      "after": "December 8, 1941",
+      "gold": "December 8, 1941",
+      "new_support_titles": [
+        "United States declaration of war on Japan"
+      ]
+    }
+  ]
+}

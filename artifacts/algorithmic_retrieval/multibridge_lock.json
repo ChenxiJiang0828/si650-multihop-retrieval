@@ -1,0 +1,5 @@
+{
+  "chosen": "two_150",
+  "questions": 1818,
+  "criterion": "hop-macro Complete@5 with no overall recall/completeness loss"
+}

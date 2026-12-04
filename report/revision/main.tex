@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.79in,vmargin=.73in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\intextsep}{9pt plus 1pt}
+\setlength{\abovecaptionskip}{.45em}
+\setlength{\belowcaptionskip}{.45em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\input{measured.tex}
+
+\title{Robust Evidence-Set Reranking for Multi-Hop Retrieval}
+\author{Tianyu Bai \and Chenxi Jiang}
+\date{SI 650 / EECS 549 \qquad Fall 2026 \qquad Final Report Draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study how to return all annotated evidence for a multi-hop question in five
+passages. Title-link expansion, evidence-conditioned dense retrieval, and
+training on real proposal lists raise Complete@5 from 18.26\% to 21.96\%
+on a source-disjoint assessment of 2,451 questions. Learned evidence
+chains produce more complete candidate sets on calibration. We use these
+sets to anchor up to two searches for missing relations and replace the
+previous evidence only when the new set clears a calibrated score margin.
+The final trace verifies and retrieves evidence for up to four grounded relations.
+On all 2,417 official development questions, relation tracing gives 50.66\% answer F1 on the development-only index, up from 48.48\%. Four-hop answer F1 is 30.60\% and four-hop Complete@5 is 3.13\%. With the wider train-and-development index, overall F1 moves from 43.53\% to 45.83\%. The reader and five-passage limit are the same in each comparison.
+\end{abstract}
+
+\section{Introduction}
+A search result can mention the right people and places while omitting the paragraph that
+connects them. A question about who created the political borders of a continent identified
+through a Congolese river has several links. A result needs evidence identifying the
+river, locating it in Africa, and describing the role of European imperial powers.
+Search and retrieval-augmented question answering systems with short context budgets
+benefit from finding these links together.
+
+Iterative retrievers can follow evidence uncovered at an earlier step, and neural
+rerankers can select passages with high question relevance. We evaluate the combination
+under a shared response budget of five passages. We ask where a system loses a complete
+evidence chain, whether a more diverse candidate list helps with the same passage
+pool, and whether joint scoring or missing-intermediate training then helps the scorer
+select a complete set.
+The study contributes a fixed-budget analysis of missing evidence at three
+stages, a controlled test of hard negatives that omit intermediate evidence,
+and a comparison of retrieval and ranking interventions informed by recent
+work. The interventions help identify when more candidate diversity is useful
+and when the ranker needs stronger information about what the full pool contains.
+Retrieving missing links accounts for most of the selected system's 3.70-point
+gain in complete evidence coverage on the assessment.
+
+\section{Data}
+We obtained the MuSiQue-Answerable v1.0 archive through the authors' public repository
+\cite{musique}. The release is distributed under CC BY 4.0. The corpus contains
+101,958 titled paragraphs after deduplicating 447,039 occurrences from official train
+and development contexts. We normalize Unicode using NFKC, collapse whitespace, and
+assign a SHA-256 ID to each normalized title-text pair. Different paragraphs of one
+article retain distinct IDs. The median paragraph is 65 word tokens including its title.
+We use MuSiQue's existing paragraph-level support flags as the relevance judgments.
+
+In the two-hop question about Callum McManaman's borough of birth, the athlete's
+biographical paragraph identifies a birthplace and a separate paragraph about Whiston,
+Merseyside connects that place to the borough. The original three-hop Congo example
+requires evidence about a river, its continent, and the history of Africa's borders.
+Both examples use passage-level labels. A retrieved paragraph may communicate
+equivalent evidence outside the specific IDs annotated for a question.
+
+\DataResults
+
+\section{Related Work}
+MuSiQue constructs multi-hop questions from linked single-hop queries and filters
+disconnectable examples \cite{musique}. It provides the support paragraphs needed
+for a complete-set metric. HotpotQA provides evidence annotations for multi-hop
+questions as well, using supporting sentences \cite{hotpot}. We work with
+MuSiQue paragraphs in a pooled collection of benchmark contexts.
+
+The probabilistic BM25 family supports a transparent lexical baseline \cite{bm25}.
+Reciprocal rank fusion combines ranks from multiple retrieval signals
+\cite{rrf}. We fuse lexical and frozen dense rankings so both lexical anchors and
+semantic matches can seed evidence expansions. MiniLM distills attention patterns
+into a smaller model \cite{minilm}. The smaller encoders make it practical to cache
+hundreds of thousands of question-passage pairs on a few GPUs.
+
+Multi-Hop Dense Retrieval conditions retrieval on evidence already found
+\cite{mdr}. Beam Retrieval keeps several partial hypotheses across hops
+\cite{beam}. These motivate searching from multiple evidence paths. We test a bounded
+lexical expansion variant in a shared passage pool, alongside a controlled set
+scoring study on fixed candidates. Gao et al.\ mine hard negatives from the retriever
+used at inference \cite{gao}. We add a role-specific contrast that removes an
+intermediate support while retaining the last annotated support. We use the released
+FLAN-T5-base checkpoint for a downstream reader probe \cite{flan}.
+
+GRITHopper trains dense retrievers to use evidence from previous steps
+\cite{grithopper}. Our follow-up applies a small trainable update to frozen
+Qwen3 embeddings \cite{qwenembed}. IndexRAG indexes generated bridging facts
+\cite{indexrag}. We use titles in the existing collection as retrieval links
+between passages. ResRank studies listwise reranking with compact passage
+representations \cite{resrank}. We use cached passage vectors and supervise
+sets by how much annotated evidence they cover.
+
+\section{Methods}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/methodology.pdf}
+    \caption{The retrieval and scoring pass serves five passages from a
+    60-paragraph pool. Evidence repair can repeat the pass after a targeted
+    search. Support annotations provide offline fitting and evaluation.}
+    \label{fig:method}
+\end{figure}
+
+Figure~\ref{fig:method} shows the pipeline. At query time the input is the original
+question and the indexed paragraph collection. The identifier, support labels,
+decomposition, and hop count are used in offline data preparation and evaluation.
+
+\subsection{Passage Retrieval}
+BM25 uses Unicode word tokens and case folding, one contribution per unique query
+term, $k_1=1.2$, and $b=0.75$. The frozen all-MiniLM-L6-v2 encoder mean-pools
+masked tokens under a 192-token limit. Cosine retrieval supplies a second ranking.
+The two-round hybrid method starts with reciprocal rank fusion, follows named phrases
+from highly ranked paragraphs, and falls back to rare terms when it finds no new
+named phrase. Its original query terms remain in the expanded query.
+
+The multi-path variant starts from up to five distinct-title anchors found by
+the original lexical, dense, or fused rankings. It retains up to five distinct
+second-step endpoints for additional lexical searches. Query words already present
+in a path's article titles receive half weight at the next step. A document
+combines its initial rank score with its best branch score and a smaller bonus
+for a second branch. The original leading results and one leading document from
+each route have reserved entries before filling the 60-paragraph budget.
+
+\subsection{Evidence-Set Proposals}
+The original generator combines top ranks, path-based proposals, title diversity,
+and one-passage swaps. The revised generator retains four leading proposals.
+It seeds additional five-passage sets from individual paragraphs, linked path
+pairs, and pairs spanning different rank ranges. Greedy completion combines rank
+prior, new query-term coverage, a path-link bonus, and a penalty for repeated
+titles. A greedy selection of 32 unique sets balances set quality with coverage
+of paragraphs and paragraph pairs. All proposals use the same pool. The frozen
+independent neural top five replaces the last proposal when absent.
+
+\subsection{Scoring and Supervision}
+A frozen MS MARCO MiniLM-L6-v2 cross-encoder reads the question with each titled
+paragraph up to 224 tokens. We cache its 384-dimensional final \texttt{[CLS]}
+vector and scalar logit. Each scoring head projects the features to 128
+dimensions, applies a four-head attention block and a feed-forward block, and
+averages the passage scores. The independent head applies those operations to each
+passage in isolation. The joint head attends across all five representations
+with permutation-invariant aggregation. Both use 182,017 parameters.
+
+Each fitting question contributes four matched positive and negative slots.
+The positive covers every annotated support and includes fillers to reach five
+passages. The revision samples complete proposals directly when the candidate
+list contains them. For the remaining questions it combines annotated supports
+with retrieved fillers. Every regular negative substitutes two supports.
+The mixed regime replaces half of these slots with one-support negatives.
+In the revision, every one-support negative removes an intermediate support
+and preserves the annotated final support. It uses an observed one-replacement
+candidate when available and otherwise makes a length- and rank-matched swap from
+the same pool. A lexical answer-cue audit checks whether an answer or alias still
+appears in the full raw passage text.
+
+\begin{table}[H]
+\centering\small
+\caption{Ranking and negative design. Every cell shares features, fitting questions,
+training slots, and candidate lists.}
+\begin{tabular}{lcc}
+\toprule
+Scoring & Regular negatives & Mixed negatives\\
+\midrule
+Independent & A & B\\
+Joint & C & D\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pairwise objective is $\operatorname{softplus}(s(q,S^-)-s(q,S^+))$.
+We use AdamW at $7\times 10^{-4}$, weight decay 0.01, 256 pairs per batch, and
+six epochs. All methods select checkpoints by calibration Complete@5, then
+Support Recall@5. Experiments use Python, NumPy, PyTorch, and Hugging Face
+Transformers on Voyager RTX 2080 Ti GPUs. The code archive includes the pinned
+checkpoint revisions and a label-free interactive search command.
+
+\subsection{Evidence-Conditioned Retrieval and Listwise Scoring}
+We replace the first-stage dense encoder with pinned Qwen3-Embedding-0.6B,
+using normalized last-token states and exact inner products under a 192-token
+limit. The lexical routes and diversified set generator stay in the pipeline.
+We test two additional ways to recover missing links. The title index matches
+phrases in questions and retrieved paragraphs to normalized article titles.
+It scores passages under those titles by similarity to the question and
+can follow one additional title link. The learned dense route searches from the
+question alone and from five distinct-title anchors in the initial fused ranking.
+It concatenates the question and anchor embeddings with their elementwise
+product, projects through a 256-unit hidden layer, and adds 0.4 times the
+normalized update to the original query embedding before renormalizing. It
+learns on 20,500 empty- and one-support states from the 6,000 fitting questions,
+with 28 hard negatives from the Qwen ranking and revision pool for each state.
+The final pool reserves leading original results and route endpoints before
+filling the 60 slots with a combined rank score.
+
+The listwise head uses the original joint model architecture. Given a proposed
+set with $c$ of $g$ annotated supports, the target logit is
+$5c/g + 2.5\,\mathbf{1}[c=g]$. We take a softmax across the actual 32 proposals
+and minimize cross-entropy to that distribution on lists with varying coverage.
+The pool-context head also attends across the 60 retrieved passages. Its inputs
+add pool, BM25, and dense rank signals and query cosine similarity. An auxiliary
+document-level loss of weight 0.25 gives direct supervision to annotated
+supports in the pool. The retrieval ablations apply the fitted pairwise D
+head to the new pools. The two list-trained heads use AdamW at
+$7\times 10^{-4}$, 64 questions per batch, six epochs, and the same three
+training seeds as the pairwise comparison.
+
+\subsection{Grounded Sub-question Search and Reader Adaptation}
+We start with a 60:40 blend of standardized pool-context and Qwen3-Reranker
+set scores. The initial seed-17 set supplies five passages to Qwen3-4B-Instruct,
+which may propose a sub-question for one missing relation, inspired by
+DeFT-RAG~\cite{deftrag}. A copied entity must occur in the supplied evidence
+and in the new question. BM25 and Qwen dense ranks are fused for that question.
+Up to eight new paragraphs replace low-ranked pool members. The three frozen
+starting sets are retained as candidates, and one-passage replacements keep
+the paragraph that names the entity. Each scoring pass uses 60 paragraphs and
+32 proposals. The second pass adds a bonus of $0.20/\sqrt{r}$ when the set
+contains the anchor paragraph and a sub-question result ranked $r$, using the
+highest-ranked such result in the set.
+
+We separately train rank-16 LoRA adapters~\cite{lora} on the query and value
+projections of FLAN-T5-base. The 6,000 fitting inputs combine all annotated
+supports with highly ranked distractors to fill five slots. Calibration
+chooses between the frozen baseline and two adapted checkpoints. The two-reader
+option uses the 4B answer when it follows the final-answer marker and matches
+text in one of the five clipped passages after normalization. It uses the
+adapted reader's answer otherwise. Both readers see the same passages.
+
+\section{Evaluation and Results}
+For gold ID set $G_q$ and returned ID set $S_q$, Complete@5 is the mean of
+$\mathbf{1}[G_q\subseteq S_q]$, Support Recall@5 is the mean of $|G_q\cap S_q|/|G_q|$,
+and Support F1@5 is the mean of $2|G_q\cap S_q|/(|G_q|+5)$.
+Pool Complete@60 uses the 60 retrieved IDs. Set Complete@32 checks for at least one
+complete proposal. Conditional success measures Complete@5 among those questions.
+The 32-set ceiling depends on the proposals and the 60-passage ceiling depends on
+retrieval. We use these bounds to locate errors in Figure~\ref{fig:coverage}.
+
+The progress-check evaluation uses all official dev questions. The follow-up
+uses the locked internal assessment from official train. It selects the pool
+using mean 3/4-hop complete-pool coverage on calibration. It then selects
+the set generator by mean per-hop complete-set coverage on that pool.
+Each controlled reranker scores identical proposals. For the retrieval and
+proposal ablations we apply the same three fitted D heads to every variant.
+Paired bootstrap intervals use 2,000 source-component resamples and condition
+on the fitted seeds. The revision assessment has 57 source components, including 13
+with four-hop questions. We compare cells using seeds 17, 29, and 43.
+
+\subsection{Official Development Benchmark}
+\OriginalResults
+
+\subsection{Group-Disjoint Retrieval and Proposal Ablations}
+\LockedResults
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/coverage.pdf}
+    \caption{\CoverageCaption}
+    \label{fig:coverage}
+\end{figure}
+
+\subsection{Ranking and Negative Design}
+\RevisionRankResults
+
+\subsection{Evidence Role, Transfer, and Answering}
+\DiagnosticAndReader
+
+\input{literature.tex}
+\input{adaptive.tex}
+\input{frontier.tex}
+\input{second_search.tex}
+\input{algorithm_search.tex}
+\input{four_hop.tex}
+
+\section{Discussion}
+\DiscussionEvidence
+
+An explicit intermediate entity narrows the next search. For example, a
+sub-question about Frederick Jackson Turner's employer recovers a missing
+\textit{Great Plains} paragraph. At seed 17, repair gains 24 complete three-hop
+chains and loses two on assessment. A copied name can still lead to an
+overbroad question. One follow-up substituted the United States government
+for the specific monetary authority and omitted a required dollar paragraph.
+
+The gains concentrate in two- and three-hop questions. On the 405 official
+four-hop questions, the traced Complete@5 is 3.13\% on the development-only
+index and 2.55\% on the train-and-development index. Relation tracing
+recovers missing links and produces more complete candidate sets.
+Multiple missing supports still limit long chains.
+The stage counts also show opportunities to improve selection from complete pools.
+
+Complete@5 measures the availability of annotated links within the reading
+budget. Equivalent evidence can still support a correct answer. With current
+long-chain coverage, many end-user answers would rely on incomplete evidence.
+
+\section{Other Things We Tried}
+\OtherTrials
+
+Putting the highest-scoring paragraphs first on the development-only index
+lowered FLAN-T5 answer F1 from 26.56\% to 25.16\% with the same five passages.
+FP16 reader adaptation produced non-finite loss, so the reported adapters
+come from a complete FP32 fit.
+
+\section{What We Would Have Done Differently or Next}
+We would reserve another assessment with more three- and four-hop cases
+before selecting models. The current assessment represents smaller
+source families because the largest connected component stays in fitting.
+
+We would train the planner to identify a new missing relation when it
+repeats a previous search. A fresh
+four-hop cohort would separate evidence recovery from selection error with
+less dependence on the same assessment groups. Sentence selection could also
+preserve more answer-bearing text within the reader's existing input budget.
+
+\section{Conclusion}
+Grounded follow-up search improves completeness on both replay cohorts.
+A stronger local reader and more of the original text improve answer
+quality under the five-passage budget. Up to two extra grounded searches
+with a guarded replacement policy further improve retrieval and answering.
+Tracing the required relations and verifying their entity citations yields
+more complete four-hop sets. The wider index continues to yield fewer
+complete chains. Multiple missing supports remain a central evidence bottleneck.
+
+\section{Team Work Distribution}
+\TeamEvidence
+
+\section{Reproducibility}
+The README gives interactive search and Voyager replay commands. Saved
+summaries record the data hash, splits, calibration locks, and paired
+metrics. The Voyager run retains checkpoints and per-question results.
+The accompanying prompts document generative AI use in experiment
+planning, implementation, and drafting.
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\bibitem{musique} Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal. 2022.
+\href{https://aclanthology.org/2022.tacl-1.31/}{MuSiQue: Multihop Questions via Single-hop Question Composition}. TACL, 10:539--554. \href{https://github.com/StonyBrookNLP/musique}{Data and code}.
+\bibitem{hotpot} Zhilin Yang et al. 2018. \href{https://aclanthology.org/D18-1259/}{HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering}. EMNLP.
+\bibitem{bm25} Stephen Robertson and Hugo Zaragoza. 2009. \href{https://doi.org/10.1561/1500000019}{The Probabilistic Relevance Framework: BM25 and Beyond}. Foundations and Trends in Information Retrieval.
+\bibitem{rrf} Gordon V. Cormack, Charles L. A. Clarke, and Stefan B\"uttcher. 2009. \href{https://doi.org/10.1145/1571941.1572114}{Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods}. SIGIR.
+\bibitem{minilm} Wenhui Wang et al. 2020. \href{https://proceedings.neurips.cc/paper_files/paper/2020/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html}{MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers}. NeurIPS.
+\bibitem{mdr} Wenhan Xiong et al. 2021. \href{https://openreview.net/forum?id=EMHoBG0avc1}{Answering Complex Open-Domain Questions with Multi-Hop Dense Retrieval}. ICLR.
+\bibitem{beam} Jiahao Zhang, Haiyang Zhang, Dongmei Zhang, Yong Liu, and Shen Huang. 2024. \href{https://aclanthology.org/2024.naacl-long.96/}{End-to-End Beam Retrieval for Multi-Hop Question Answering}. NAACL.
+\bibitem{gao} Luyu Gao, Zhuyun Dai, and Jamie Callan. 2021. \href{https://arxiv.org/abs/2101.08751}{Rethink Training of BERT Rerankers in Multi-Stage Retrieval Pipeline}. ECIR.
+\bibitem{flan} Hyung Won Chung et al. 2024. \href{https://jmlr.org/papers/v25/23-0870.html}{Scaling Instruction-Finetuned Language Models}. JMLR, 25(70):1--53.
+\bibitem{grithopper} Justus-Jonas Erker, Nils Reimers, and Iryna Gurevych. 2026.
+\href{https://aclanthology.org/2026.eacl-long.5/}{GRITHopper: Decomposition-Free Multi-Hop Dense Retrieval}. EACL.
+\bibitem{qwenembed} Yanzhao Zhang et al. 2025.
+\href{https://arxiv.org/abs/2506.05176}{Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models}. arXiv:2506.05176.
+\bibitem{indexrag} Zhenghua Bao and Yi Shi. 2026.
+\href{https://aclanthology.org/2026.findings-aacl.175/}{IndexRAG: Index-Time Reasoning for Multi-Hop Retrieval-Augmented Generation}. Findings of IJCNLP-AACL.
+\bibitem{resrank} Xiaojie Ke et al. 2026.
+\href{https://arxiv.org/abs/2604.22180}{ResRank: Unifying Retrieval and Listwise Reranking via End-to-End Joint Training with Residual Passage Compression}. arXiv:2604.22180.
+\bibitem{deftrag} Dingyi Kang and Bingzhe Li. 2026.
+\href{https://arxiv.org/abs/2610.37826}{DeFT-RAG: Decomposing Multi-Hop Questions into Self-Contained Sub-Questions with Reusable Answers}. arXiv:2610.37826.
+\bibitem{lora} Edward J. Hu et al. 2022.
+\href{https://openreview.net/forum?id=nZeVKeeFYf9}{LoRA: Low-Rank Adaptation of Large Language Models}. ICLR.
+\bibitem{facta} Jiahao Li et al. 2026.
+\href{https://aclanthology.org/2026.findings-aacl.90/}{FACTA: Structured Fact Alignment for Multi-Hop Retrieval-Augmented Generation}. Findings of IJCNLP-AACL.
+\bibitem{greasoner} Linhao Luo et al. 2026.
+\href{https://proceedings.iclr.cc/paper_files/paper/2026/file/67e2da8af2476c7441c881fc253042a6-Paper-Conference.pdf}{G-reasoner: Foundation Models for Unified Reasoning over Graph-structured Knowledge}. ICLR.
+\bibitem{qwen38} Qwen Team. 2026. \href{https://huggingface.co/Qwen/Qwen3.8-27B}{Qwen3.8-27B model card}.
+\bibitem{yu2025} Sangwon Yu et al. 2025. \href{https://aclanthology.org/2025.findings-naacl.360/}{Unleashing Multi-Hop Reasoning Potential in Large Language Models through Repetition of Misordered Context}. Findings of NAACL.
+\bibitem{sggain} Zeliang Li et al. 2026. \href{https://arxiv.org/abs/2610.15285}{Retrieving Complementary Evidence for Multi-Hop RAG with Semantic Gain Graphs}. arXiv:2610.15285.
+\bibitem{bridgerag} Andre Bacellar. 2026. \href{https://arxiv.org/abs/2604.03384}{BridgeRAG: Training-Free Bridge-Conditioned Retrieval for Multi-Hop Question Answering}. arXiv:2604.03384.
+\bibitem{executionrag} Jiaqi Wei, Wenxuan Huang, Chengdong Xu, Xiang Zhang, and Wanli Ouyang. 2026.
+\href{https://arxiv.org/abs/2610.21184}{Beyond Retrieval Failure: Understanding Why LLMs Miss Evidence in Multi-Hop RAG}. arXiv:2610.21184.
+\bibitem{hiq} Jueun Kim, Sungho Park, and Wook-Shin Han. 2026.
+\href{https://arxiv.org/abs/2608.30468v2}{Hi-Q: Hierarchical Evidence-guided Query Refinement for Multi-Hop Question Answering}. arXiv:2608.30468v2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,10 @@
+{
+  "rows": 2417,
+  "needed_pairs": 239481,
+  "new_pairs": 93906,
+  "reused_pairs": 145575,
+  "methods": [
+    "legacy",
+    "both"
+  ]
+}

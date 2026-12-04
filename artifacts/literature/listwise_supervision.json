@@ -1,0 +1,26 @@
+{
+  "train.legacy": {
+    "queries": 6000,
+    "complete_proposal_queries": 2328,
+    "informative_list_queries": 4351,
+    "complete_proposals": 27815
+  },
+  "train.both": {
+    "queries": 6000,
+    "complete_proposal_queries": 4045,
+    "informative_list_queries": 5259,
+    "complete_proposals": 56026
+  },
+  "tune.legacy": {
+    "queries": 1818,
+    "complete_proposal_queries": 665,
+    "informative_list_queries": 1388,
+    "complete_proposals": 7149
+  },
+  "tune.both": {
+    "queries": 1818,
+    "complete_proposal_queries": 774,
+    "informative_list_queries": 1377,
+    "complete_proposals": 9708
+  }
+}

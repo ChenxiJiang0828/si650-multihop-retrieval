@@ -1,0 +1,7 @@
+{
+  "questions": 2417,
+  "slot_queries": 5128,
+  "relation_pairs": 57183,
+  "indexed_documents": 101958,
+  "seconds": 22.613738115876913
+}

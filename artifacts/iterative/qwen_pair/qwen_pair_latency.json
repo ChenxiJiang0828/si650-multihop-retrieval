@@ -1,0 +1,9 @@
+{
+  "queries": 32,
+  "warmup": 4,
+  "pairs_per_query": 60,
+  "p50_ms": 593.8168040011078,
+  "p95_ms": 601.1503175715916,
+  "scope": "only the added per-query Qwen scoring, including formatting and tokenization",
+  "device": "NVIDIA GeForce RTX 2080 Ti"
+}

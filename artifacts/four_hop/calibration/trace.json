@@ -1,0 +1,22 @@
+{
+  "questions": 1818,
+  "called": 1818,
+  "slot_count": 2319,
+  "slots_per_question": {
+    "0": 348,
+    "2": 471,
+    "1": 829,
+    "3": 132,
+    "4": 38
+  },
+  "new_anchor": 15,
+  "prior_search": 786,
+  "checks": {
+    "ungrounded": 1715,
+    "accepted": 2319,
+    "inconsistent": 598,
+    "duplicate_within_trace": 3,
+    "invalid_trace": 17
+  },
+  "clip": 180
+}

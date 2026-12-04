@@ -1,0 +1,4 @@
+{
+  "chosen": "relation_blend",
+  "criterion": "higher hop-macro Complete@5 with overall at least the anchored reference"
+}

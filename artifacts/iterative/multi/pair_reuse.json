@@ -1,0 +1,11 @@
+{
+  "rows": 1818,
+  "needed_pairs": 165478,
+  "new_pairs": 53534,
+  "reused_pairs": 111944,
+  "methods": [
+    "both",
+    "trained_three",
+    "latent"
+  ]
+}

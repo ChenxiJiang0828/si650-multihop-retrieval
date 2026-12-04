@@ -1,0 +1,40 @@
+{
+  "stages": {
+    "all": {
+      "questions": 2417,
+      "pool_missing": 1340,
+      "only_final_support_missing": 590,
+      "complete_combination_available": 723,
+      "paragraph_never_proposed": 247,
+      "no_complete_combination": 107,
+      "one_intermediate_support_missing": 261
+    },
+    "2": {
+      "questions": 1252,
+      "pool_missing": 471,
+      "only_final_support_missing": 389,
+      "complete_combination_available": 627,
+      "paragraph_never_proposed": 115,
+      "no_complete_combination": 39,
+      "one_intermediate_support_missing": 50
+    },
+    "3": {
+      "questions": 760,
+      "pool_missing": 486,
+      "only_final_support_missing": 184,
+      "paragraph_never_proposed": 123,
+      "complete_combination_available": 93,
+      "one_intermediate_support_missing": 164,
+      "no_complete_combination": 58
+    },
+    "4": {
+      "questions": 405,
+      "pool_missing": 383,
+      "one_intermediate_support_missing": 47,
+      "paragraph_never_proposed": 9,
+      "only_final_support_missing": 17,
+      "complete_combination_available": 3,
+      "no_complete_combination": 10
+    }
+  }
+}

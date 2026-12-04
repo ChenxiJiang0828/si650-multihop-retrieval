@@ -1,0 +1,8 @@
+{
+  "method": "strong_joint",
+  "route": "all",
+  "threshold": null,
+  "passes_calibration": true,
+  "questions": 1818,
+  "calibration_rule": "Prefer nondecreasing overall and four-hop answer F1 with a gain in four-hop complete evidence, then maximize their weighted sum with four-hop completeness."
+}

@@ -1,0 +1,17 @@
+{
+  "shard": 0,
+  "questions": 360,
+  "seconds": 183.11082261498086,
+  "doc_limit": 148,
+  "style": "reasoned",
+  "concurrent_requests": 8,
+  "valid": 349,
+  "finished_at_limit": 10,
+  "input_tokens": 259894,
+  "output_tokens": 16597,
+  "model": {
+    "model": "Qwen/Qwen3-8B-GGUF",
+    "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "file": "Qwen3-8B-Q4_K_M.gguf"
+  }
+}

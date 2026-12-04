@@ -1,0 +1,12 @@
+{
+  "shard": 4,
+  "inputs": 587,
+  "start": 2348,
+  "end": 2935,
+  "seconds": 215.28806282114238,
+  "max_cuda_mib": 4544.4638671875,
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "thinking": false,
+  "style": "reasoned",
+  "max_new_tokens": 96
+}

@@ -1,0 +1,5 @@
+{
+  "model": "Qwen/Qwen3-8B-GGUF",
+  "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+  "file": "Qwen3-8B-Q4_K_M.gguf"
+}

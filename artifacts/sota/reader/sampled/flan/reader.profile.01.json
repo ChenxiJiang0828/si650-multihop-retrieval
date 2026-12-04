@@ -1,0 +1,11 @@
+{
+  "shard": 1,
+  "inputs": 500,
+  "start": 500,
+  "end": 1000,
+  "mean_input_tokens": 652.22,
+  "seconds": 11.445627560839057,
+  "peak_mib": 2825.12255859375,
+  "empty": 1,
+  "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2"
+}

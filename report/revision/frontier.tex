@@ -1,0 +1,101 @@
+\subsection{Full Development Comparison and Reader Capacity}
+\label{sec:frontier}
+We replay the 2,417 official development questions on the union of their
+21,100 raw paragraphs, which normalizes to 21,099 indexed passages. The
+lexical and dense searches both use this index. Grounded query repair raises
+Recall@5 from 62.52\% to 64.89\% and Complete@5 from 29.29\% to 33.17\%.
+We maintain 60 passage candidates, 32 proposed sets, and five final passages.
+
+The Qwen3 reranker then scores each proposed follow-up against up to six
+nominated paragraphs. A set that contains the anchor receives up to 0.25
+times the highest positive follow-up relevance in the set. Calibration
+selects this coefficient by mean per-hop Complete@5 with an overall
+completeness guard. On the development-only index, the new score raises
+Recall@5 to 65.21\% and Complete@5 to 33.64\%, a paired gain of 0.47 points
+in completeness (95\% interval [+0.26, +0.72]). On the original
+101,958-passage index, the completeness gain is 0.92 points
+([+0.58, +1.31]). These retrieval results average three seeds.
+
+On 360 calibration questions, Qwen3.6-35B-A3B in Q4\_K\_M produces valid
+short JSON answers on every question and reaches 42.08\% F1. Qwen3-8B
+reaches 34.23\% with the same format and evidence. With a brief visible
+rationale, the 35B model reaches 33.16\%, and 78 generations hit the cap.
+The short 35B reader reaches 43.10\% on all 1,818 calibration questions,
+versus 33.93\% for the earlier two-reader system (paired gain +9.17 points,
+[+6.11, +13.96]). The reader runs locally on Voyager with pinned weights
+and llama.cpp b12683.
+
+In 124 official development questions, an accepted answer phrase appears
+in the original selected passages and disappears after the 148-token
+clip. Increasing the cap to 384 FLAN tokens per passage, with the same
+five passages on the 360-question calibration panel, raises F1 to 44.84\%
+(paired gain +2.76 points, [+0.23, +5.75]). These choices precede scoring
+the new answer runs. The official development questions have been used
+in earlier project comparisons.
+
+\begin{table}[H]
+\centering\small
+\caption{Answer quality on all 2,417 official development questions.
+Numbers are percentages. Passage caps use FLAN tokens. The published rows
+use the development-only corpus. Inference budgets vary across systems.}
+\label{tab:frontier-qa}
+\begin{tabular}{llrr}
+\toprule
+System & Index & EM & Answer F1 \\
+\midrule
+FACTA~\cite{facta} & Development & 27.80 & 37.30 \\
+Qwen3-Emb-8B~\cite{greasoner} & Development & 29.21 & 42.04 \\
+G-reasoner~\cite{greasoner} & Development & 33.64 & 47.89 \\
+\midrule
+Anchored repair, adapted FLAN & Development & 22.47 & 31.12 \\
+Anchored repair, 35B (148 tokens) & Development & 33.84 & 44.00 \\
+Direct relevance, 35B (384 tokens) & Development & 36.33 & 46.88 \\
+Two-query repair, 35B (384 tokens) & Development & 37.94 & 48.48 \\
+Relation tracing, 35B (384 tokens) & Development & \textbf{40.55} & \textbf{50.66} \\
+Two-reader fallback & Train and development & 21.97 & 30.32 \\
+Anchored repair, 35B (148 tokens) & Train and development & 28.75 & 38.90 \\
+Direct relevance, 35B (384 tokens) & Train and development & 30.70 & 41.33 \\
+Two-query repair, 35B (384 tokens) & Train and development & 32.81 & 43.53 \\
+Relation tracing, 35B (384 tokens) & Train and development & \textbf{35.00} & \textbf{45.83} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 35B reader raises F1 by 12.89 points over adapted FLAN on the
+same five passages on the development-only index ([+10.68, +15.39]).
+On the original index it gains 8.59 points over the earlier fallback
+system ([+6.70, +10.51]). Direct relevance and longer text add 2.88
+points on the development-only index ([+0.93, +5.19]) and 2.43 on the
+original index ([+0.81, +4.29]). The total F1 gain over the earlier
+wide-index system is 11.02 points ([+8.72, +13.53]).
+
+A follow-up $2\times 2$ ablation holds the 35B reader fixed. Raising the
+cap alone adds 2.66 F1 points on development-only ([+0.72, +4.96]) and
+1.81 points on the original index ([+0.17, +3.75]). With the cap already
+raised, direct relevance adds another 0.22 ([+0.01, +0.45]) and 0.62
+([+0.28, +1.00]) points, respectively. The reranker changes 74 and 93
+sets, respectively. All arms score the full question set. We reuse
+predictions only where the passage IDs and visible text are identical.
+
+The first-search development-only F1 is 9.58 points above FACTA's and 1.01
+below G-reasoner's. Recall@5 is 6.61 points above FACTA's, and exact
+match is 2.69 points above G-reasoner's. The comparison uses the
+published counts, evaluation measures, and corpus scope in FACTA's
+Table 2 and G-reasoner's Table 12. FACTA uses a Qwen3-8B reader.
+G-reasoner reasons over an extracted graph. These rows are published
+point estimates. DeFT-RAG uses a 1,000-question subset and can receive
+five relevant passages per step for up to six steps~\cite{deftrag}.
+Table~\ref{tab:multibridge} measures the effect of the final repair
+against the immediately preceding system.
+
+At the reader's seed, the selected set contains all annotated passages
+on 817 development-only questions. Answer F1 on these questions is
+76.38\%, versus 31.82\% on the 1,600 questions whose retrieved sets miss
+an annotated passage.
+Average reader input grows from 657 to 786 Qwen tokens, with 15 output
+tokens per answer on average. Four-hop answer F1 is 28.37\%.
+
+A separate calibration trial allows 112 thinking tokens before the
+short JSON answer. It reaches 44.36\% F1 on the same 360 questions,
+compared with 44.84\% for the existing short policy. The paired change
+is $-0.48$ points ([$-1.86$, +2.16]). We retain short generation.

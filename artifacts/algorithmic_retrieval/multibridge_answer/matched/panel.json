@@ -1,0 +1,6 @@
+{
+  "questions": 2417,
+  "recomputed": 399,
+  "passage_token_cap": 384,
+  "retrieval": "~/si650_evidence_sets_20261126_algorithm/artifacts/multibridge_matched/dev.two_150.17.jsonl"
+}

@@ -1,0 +1,102 @@
+\subsection{Relation Tracing for Four-Hop Questions}
+\label{sec:four-hop}
+The two-query repair finds all four annotated paragraphs in 63 of
+188 four-hop calibration pools. Among the incomplete pools, 64 are
+missing one paragraph and 61 are missing at least two. The raw
+32-proposal menu contains a complete group on 28 questions. The
+selected five are complete on an average of eight across seeds.
+We address both missing passages and incomplete proposals.
+
+A planner reads the original question, previous search hypotheses,
+the incumbent five, and up to four additional paragraphs exposed
+by earlier searches. It identifies up to four necessary relations.
+Each relation is a short question with a copied entity and a source
+in the text, following the use of explicit evidence requirements
+in ExecutionRAG and evidence-conditioned refinement in
+Hi-Q~\cite{executionrag,hiq}. The verifier checks exact token matches
+in the displayed text and rejects duplicate questions. The citation
+repair rebinds an incorrect source number to the displayed occurrence
+of the entity when one is available. With the same planner
+generations, strict citation checking retains 2,319 relations and
+rebinding retains 3,922. The repaired variant recovers 1,605
+cited relations and rejects 102 for absent entities.
+
+For each relation, BM25 and Qwen embedding search retrieve up to
+eight nominations. The relation-specific Qwen reranker also scores
+the incumbent five and the source paragraph. Up to three positively
+scored new paragraphs per relation enter the fixed 60-passage pool.
+The proposal beam retains up to 40 partial sets. Adding a relation
+requires its observed source when the entity is absent from the
+question. Joint scoring assigns each paragraph as the target of
+one relation at most. The final score combines relation coverage
+with the existing contextual, whole-question, and outcome scores.
+A replacement must improve coverage and clear a score margin.
+We also test independent slot credit and preservation of the
+incumbent's most question-relevant passage.
+
+Two-way title expansion raises the calibration four-hop complete pool
+count from 63 to 66 with the same budget. Relation tracing takes a
+separate path by retrieving passages for explicit questions.
+With joint scoring at weight 1.65, four-hop Complete@5 increases
+from 4.26\% to 7.09\% under strict citations and to 7.80\% after
+rebinding. Under rebinding, four-hop Recall@5 rises from 47.87\%
+to 55.41\%. Overall Complete@5 rises from 33.19\% to 39.64\%.
+These are three-seed retrieval averages on calibration.
+
+
+At the same all-question policy and joint weight, the two-query
+baseline, strict trace, and rebound trace score 48.50\%, 49.24\%,
+and 51.72\% answer F1. Four-hop answer F1 is 39.77\%, 39.59\%,
+and 41.77\%, respectively. At weight 1.15, independent and
+joint credit give 51.56\% and 51.54\% overall F1, respectively,
+and 40.71\% on four hops. We select the rebound trace with
+joint scoring at weight 1.65 and
+planning on every question. The calibration answer gains are
+3.23 points overall and 2.00 on the four-hop stratum, which
+contains five source groups. The official replay uses this
+frozen choice.
+
+
+\begin{table}[H]
+\centering\small
+\caption{Locked relation tracing on all 2,417 development questions.
+The four-hop subset contains 405 questions. Scores are percentages
+and each entry shows the two-query reference followed by the trace.}
+\label{tab:four-hop-trace}
+\begin{tabular}{lrrrr}
+\toprule
+Index & Four-hop Recall@5 & Four-hop Complete@5 & Four-hop F1 & All F1\\
+\midrule
+Development only & 43.19 $\to$ 46.17 & 2.30 $\to$ 3.13 & 29.30 $\to$ 30.60 & 48.48 $\to$ 50.66\\
+Train and development & 37.00 $\to$ 40.43 & 1.40 $\to$ 2.55 & 21.99 $\to$ 22.70 & 43.53 $\to$ 45.83\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.97\linewidth]{figures/four_hop_coverage.pdf}
+\caption{Four-hop complete evidence in the pool, the raw proposal
+menu, and the passages shown to the reader. The last stage averages
+three seeds. The two index settings use the same questions.}
+\label{fig:four-hop-trace}
+\end{figure}
+
+On the development-only index, overall answer F1 changes by +2.19 [+1.46, +2.94] points and four-hop F1 by +1.30 [-0.90, +3.41] points. The four-hop Complete@5 change is +0.82 [+0.00, +1.99] points. The reader regenerates 353 sets.
+On the train-and-development index, overall answer F1 changes by +2.31 [+1.53, +3.09] points and four-hop F1 by +0.71 [-0.28, +1.94] points. The four-hop Complete@5 change is +1.15 [+0.00, +3.06] points. The reader regenerates 470 sets.
+The intervals are paired 95\% source-group intervals. The additional planner call and up to four relation-specific searches preserve the 60-passage and five-passage budgets.
+
+\paragraph{Remaining four-hop bottlenecks.}
+On development-only, the traced pool contains every support for
+110 of 405 four-hop questions, up from 96. At this point the
+learned and raw proposals together contain a complete set on
+an average of 43 questions across seeds. The selected five are
+complete on an average of about 13. At seed 17, 14 four-hop
+questions receive a selected support outside the earlier
+60-paragraph pool. In a question about an Indy car race connected
+through the birthplace of the performer of \textit{Mingus Plays
+Piano}, the earlier system gives Logan Gomez and contains three
+supports. The trace selects all four and the reader gives Mario
+Andretti. In this example, all four supports were already in the
+earlier pool, so the improvement comes from the five-passage
+selection.

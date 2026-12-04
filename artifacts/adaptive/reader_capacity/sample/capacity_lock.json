@@ -1,0 +1,4 @@
+{
+  "chosen": "qwen4b",
+  "rule": "calibration answer F1, then exact match"
+}

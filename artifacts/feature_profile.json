@@ -1,0 +1,50 @@
+[
+  {
+    "shard": 0,
+    "couples": 36342,
+    "start": 0,
+    "end": 2611,
+    "seconds": 31.713741448009387,
+    "max_cuda_mib": 319.99072265625,
+    "tokens_mean": 125.89298882835287,
+    "reaches_token_cap": 3235,
+    "checkpoint": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "max_tokens": 224
+  },
+  {
+    "shard": 1,
+    "couples": 36523,
+    "start": 2611,
+    "end": 5223,
+    "seconds": 32.30351497104857,
+    "max_cuda_mib": 319.99072265625,
+    "tokens_mean": 127.30851792021465,
+    "reaches_token_cap": 3359,
+    "checkpoint": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "max_tokens": 224
+  },
+  {
+    "shard": 2,
+    "couples": 121393,
+    "start": 5223,
+    "end": 7834,
+    "seconds": 96.48444735293742,
+    "max_cuda_mib": 319.99072265625,
+    "tokens_mean": 119.0866936314285,
+    "reaches_token_cap": 8841,
+    "checkpoint": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "max_tokens": 224
+  },
+  {
+    "shard": 3,
+    "couples": 158934,
+    "start": 7834,
+    "end": 10446,
+    "seconds": 131.6017096519936,
+    "max_cuda_mib": 319.99072265625,
+    "tokens_mean": 131.26166836548504,
+    "reaches_token_cap": 16152,
+    "checkpoint": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "max_tokens": 224
+  }
+]

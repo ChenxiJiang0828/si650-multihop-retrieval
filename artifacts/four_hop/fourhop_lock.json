@@ -1,0 +1,27 @@
+{
+  "citation_policy": "rebound",
+  "method": "strong_joint",
+  "route": "all",
+  "threshold": null,
+  "passes_calibration": true,
+  "questions": 1818,
+  "citation_comparison": {
+    "strict": {
+      "method": "joint",
+      "route": "half",
+      "passed": true,
+      "all_f1": 0.48689197623466013,
+      "four_f1": 0.4012411347517731,
+      "four_complete": 0.07092198581560283
+    },
+    "rebound": {
+      "method": "strong_joint",
+      "route": "all",
+      "passed": true,
+      "all_f1": 0.5172489405025155,
+      "four_f1": 0.4177304964539007,
+      "four_complete": 0.07801418439716312
+    }
+  },
+  "rule": "Prefer passing calibration guardrails, then the same weighted priority across citation modes."
+}

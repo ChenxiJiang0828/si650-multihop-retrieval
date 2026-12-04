@@ -1,0 +1,132 @@
+{
+  "counts": {
+    "2": {
+      "questions": 1252,
+      "changed_set": 118,
+      "complete_gain": 65,
+      "complete_loss": 2,
+      "new_annotated_evidence_from_outside_old_pool": 8,
+      "answer_passage_gain": 60,
+      "answer_passage_loss": 3,
+      "f1_gain": 47,
+      "f1_loss": 7
+    },
+    "3": {
+      "questions": 760,
+      "changed_set": 128,
+      "complete_gain": 27,
+      "complete_loss": 2,
+      "new_annotated_evidence_from_outside_old_pool": 9,
+      "answer_passage_gain": 25,
+      "answer_passage_loss": 6,
+      "f1_gain": 29,
+      "f1_loss": 16
+    },
+    "4": {
+      "questions": 405,
+      "changed_set": 107,
+      "complete_gain": 3,
+      "complete_loss": 1,
+      "new_annotated_evidence_from_outside_old_pool": 14,
+      "answer_passage_gain": 19,
+      "answer_passage_loss": 6,
+      "f1_gain": 19,
+      "f1_loss": 12
+    },
+    "all": {
+      "questions": 2417,
+      "changed_set": 353,
+      "complete_gain": 95,
+      "complete_loss": 5,
+      "new_annotated_evidence_from_outside_old_pool": 31,
+      "answer_passage_gain": 104,
+      "answer_passage_loss": 15,
+      "f1_gain": 95,
+      "f1_loss": 35
+    }
+  },
+  "four_hop_missing_in_pool": {
+    "prior": {
+      "1": 157,
+      "0": 96,
+      "2": 119,
+      "3": 32,
+      "4": 1
+    },
+    "traced": {
+      "1": 152,
+      "0": 110,
+      "2": 114,
+      "4": 2,
+      "3": 27
+    }
+  },
+  "four_hop_cases_improved": [
+    {
+      "question": "An Indy car race was held in the capital of the state where the performer of Mingus Plays Piano was born. Who won the race?",
+      "prior_answer": "Logan Gomez",
+      "traced_answer": "Mario Andretti",
+      "reference": "Mario Andretti",
+      "f1_delta": 1.0,
+      "recovered_titles": [],
+      "previous_supports": 3,
+      "traced_supports": 4,
+      "matched_searches": []
+    },
+    {
+      "question": "The largest city in the state the performer of Pithecanthropus Erectus was from is also the state capital. Who won the indy car race in that city?",
+      "prior_answer": "Arie Luyendyk",
+      "traced_answer": "Mario Andretti",
+      "reference": "Mario Andretti",
+      "f1_delta": 1.0,
+      "recovered_titles": [],
+      "previous_supports": 3,
+      "traced_supports": 4,
+      "matched_searches": []
+    },
+    {
+      "question": "What is the direction of flow of the river by the city where the Lots More Blues, Rags and Hollers performer was formed?",
+      "prior_answer": "north to south",
+      "traced_answer": "southwards",
+      "reference": "rises in northern Minnesota and meanders slowly southwards",
+      "f1_delta": 0.2222222222222222,
+      "recovered_titles": [],
+      "previous_supports": 3,
+      "traced_supports": 4,
+      "matched_searches": []
+    },
+    {
+      "question": "Who has more national championships than the school with Fort Hill or the facility in the location Edwards won the primary, but not the state with the 404 area code?",
+      "prior_answer": "Notre Dame",
+      "traced_answer": "University of South Carolina",
+      "reference": "University of South Carolina",
+      "f1_delta": 1.0,
+      "recovered_titles": [
+        "Clemson–South Carolina rivalry"
+      ],
+      "previous_supports": 1,
+      "traced_supports": 2,
+      "matched_searches": [
+        "How many national championships does Clemson University have?",
+        "How many national championships does the University of South Carolina have?"
+      ]
+    }
+  ],
+  "four_hop_cases_degraded": [
+    {
+      "question": "When did the explorer reach the headquarters location of the only company larger than Langa natter's record label?",
+      "prior_answer": "1769 and 1770",
+      "traced_answer": "1519",
+      "reference": "August 3, 1769",
+      "f1_delta": -0.3333333333333333,
+      "recovered_titles": [
+        "Långa nätter"
+      ],
+      "previous_supports": 0,
+      "traced_supports": 1,
+      "matched_searches": [
+        "Who is Langa natter and what record label is associated with them?"
+      ]
+    }
+  ]
+}

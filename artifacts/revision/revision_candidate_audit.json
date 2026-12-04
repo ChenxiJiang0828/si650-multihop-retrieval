@@ -1,0 +1,98 @@
+{
+  "stages": {
+    "all": {
+      "questions": 2451,
+      "complete_combination_available": 836,
+      "pool_missing": 1418,
+      "only_final_support_missing": 586,
+      "no_complete_combination": 136,
+      "one_intermediate_support_missing": 306,
+      "paragraph_never_proposed": 61
+    },
+    "2": {
+      "questions": 1326,
+      "complete_combination_available": 746,
+      "pool_missing": 489,
+      "only_final_support_missing": 378,
+      "no_complete_combination": 55,
+      "one_intermediate_support_missing": 78,
+      "paragraph_never_proposed": 36
+    },
+    "3": {
+      "questions": 777,
+      "pool_missing": 604,
+      "one_intermediate_support_missing": 183,
+      "only_final_support_missing": 173,
+      "no_complete_combination": 65,
+      "paragraph_never_proposed": 22,
+      "complete_combination_available": 86
+    },
+    "4": {
+      "questions": 348,
+      "complete_combination_available": 4,
+      "pool_missing": 325,
+      "one_intermediate_support_missing": 45,
+      "no_complete_combination": 16,
+      "only_final_support_missing": 35,
+      "paragraph_never_proposed": 3
+    }
+  },
+  "transitions": {
+    "all": {
+      "both_questions": 750,
+      "both_complete_original_across_seeds": 1333,
+      "both_complete_revision_across_seeds": 1324,
+      "neither_questions": 1585,
+      "neither_complete_original_across_seeds": 0,
+      "neither_complete_revision_across_seeds": 0,
+      "revision_only_questions": 86,
+      "revision_only_complete_original_across_seeds": 0,
+      "revision_only_complete_revision_across_seeds": 19,
+      "original_only_questions": 30,
+      "original_only_complete_original_across_seeds": 8,
+      "original_only_complete_revision_across_seeds": 0
+    },
+    "2": {
+      "both_questions": 674,
+      "both_complete_original_across_seeds": 1250,
+      "both_complete_revision_across_seeds": 1233,
+      "neither_questions": 557,
+      "neither_complete_original_across_seeds": 0,
+      "neither_complete_revision_across_seeds": 0,
+      "revision_only_questions": 72,
+      "revision_only_complete_original_across_seeds": 0,
+      "revision_only_complete_revision_across_seeds": 15,
+      "original_only_questions": 23,
+      "original_only_complete_original_across_seeds": 5,
+      "original_only_complete_revision_across_seeds": 0
+    },
+    "3": {
+      "neither_questions": 685,
+      "neither_complete_original_across_seeds": 0,
+      "neither_complete_revision_across_seeds": 0,
+      "both_questions": 73,
+      "both_complete_original_across_seeds": 83,
+      "both_complete_revision_across_seeds": 91,
+      "original_only_questions": 6,
+      "original_only_complete_original_across_seeds": 3,
+      "original_only_complete_revision_across_seeds": 0,
+      "revision_only_questions": 13,
+      "revision_only_complete_original_across_seeds": 0,
+      "revision_only_complete_revision_across_seeds": 4
+    },
+    "4": {
+      "both_questions": 3,
+      "both_complete_original_across_seeds": 0,
+      "both_complete_revision_across_seeds": 0,
+      "neither_questions": 343,
+      "neither_complete_original_across_seeds": 0,
+      "neither_complete_revision_across_seeds": 0,
+      "revision_only_questions": 1,
+      "revision_only_complete_original_across_seeds": 0,
+      "revision_only_complete_revision_across_seeds": 0,
+      "original_only_questions": 1,
+      "original_only_complete_original_across_seeds": 0,
+      "original_only_complete_revision_across_seeds": 0
+    }
+  }
+}

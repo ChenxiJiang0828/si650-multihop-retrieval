@@ -1,0 +1,6 @@
+{
+  "threshold": 0.22375082969665527,
+  "seed": 17,
+  "rule": "score the lower-confidence half of calibration queries",
+  "confidence": "difference between the top two standardized context set scores"
+}

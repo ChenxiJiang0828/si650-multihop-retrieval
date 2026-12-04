@@ -1,0 +1,15 @@
+{
+  "questions": 2417,
+  "called": 2417,
+  "reused": 0,
+  "accepted_questions": 1581,
+  "two_action_questions": 541,
+  "action_status": {
+    "inconsistent": 699,
+    "planned": 2122,
+    "repeated": 312,
+    "ungrounded": 94,
+    "invalid": 2
+  },
+  "clip": 248
+}

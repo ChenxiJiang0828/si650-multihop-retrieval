@@ -1,0 +1,74 @@
+{
+  "train": {
+    "missing": {
+      "substitutions": 24000,
+      "known_local_nonsupport_fraction": 0.36616666666666664,
+      "rank_median": 13.0,
+      "median_abs_log_length_ratio": 0.07637297878457397,
+      "length_ratio_quartiles": [
+        0.9305555555555556,
+        1.0,
+        1.0851063829787233
+      ]
+    },
+    "regular": {
+      "substitutions": 48000,
+      "known_local_nonsupport_fraction": 0.36935416666666665,
+      "rank_median": 13.0,
+      "median_abs_log_length_ratio": 0.07598590697792199,
+      "length_ratio_quartiles": [
+        0.9230769230769231,
+        1.0,
+        1.0751879699248121
+      ]
+    }
+  },
+  "tune": {
+    "middle": {
+      "substitutions": 1818,
+      "known_local_nonsupport_fraction": 0.38998899889988997,
+      "rank_median": 13.0,
+      "median_abs_log_length_ratio": 0.07598590697792199,
+      "length_ratio_quartiles": [
+        0.9340659340659341,
+        1.0,
+        1.0909090909090908
+      ]
+    },
+    "terminal": {
+      "substitutions": 1818,
+      "known_local_nonsupport_fraction": 0.4053905390539054,
+      "rank_median": 12.0,
+      "median_abs_log_length_ratio": 0.0786431273191131,
+      "length_ratio_quartiles": [
+        0.9029420417769933,
+        0.9838709677419355,
+        1.0601503759398496
+      ]
+    }
+  },
+  "dev": {
+    "middle": {
+      "substitutions": 2451,
+      "known_local_nonsupport_fraction": 0.39167686658506734,
+      "rank_median": 12.0,
+      "median_abs_log_length_ratio": 0.07913732055872386,
+      "length_ratio_quartiles": [
+        0.925531914893617,
+        1.0,
+        1.0849260728452939
+      ]
+    },
+    "terminal": {
+      "substitutions": 2451,
+      "known_local_nonsupport_fraction": 0.38270093839249286,
+      "rank_median": 12.0,
+      "median_abs_log_length_ratio": 0.07696104113612832,
+      "length_ratio_quartiles": [
+        0.9142857142857143,
+        0.9914529914529915,
+        1.0681818181818181
+      ]
+    }
+  }
+}

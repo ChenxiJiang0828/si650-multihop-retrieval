@@ -1,0 +1,9 @@
+{
+  "by_hop": {
+    "2_hop_gained": 88,
+    "2_hop_lost": 7,
+    "3_hop_gained": 18,
+    "3_hop_lost": 6,
+    "4_hop_lost": 1
+  }
+}

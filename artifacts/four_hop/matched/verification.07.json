@@ -1,0 +1,11 @@
+{
+  "questions": 303,
+  "pairs": 8060,
+  "reused_pairs": 0,
+  "seconds": 75.80813014809974,
+  "model": {
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473"
+  },
+  "instruction": "Find a passage that directly answers this sub-question about the named entity and stated relation."
+}

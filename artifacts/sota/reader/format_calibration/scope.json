@@ -1,0 +1,10 @@
+{
+  "sample_seed": 4416,
+  "questions": 360,
+  "hops": {
+    "2": 204,
+    "3": 116,
+    "4": 40
+  },
+  "finetuning": false
+}

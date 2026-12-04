@@ -1,0 +1,26 @@
+{
+  "wide": {
+    "complete": {
+      "questions": 564,
+      "flan_f1": 0.45964893065956897,
+      "reasoned_qwen_f1": 0.5284336294308177
+    },
+    "incomplete": {
+      "questions": 1853,
+      "flan_f1": 0.15735997330032847,
+      "reasoned_qwen_f1": 0.14833035718657298
+    }
+  },
+  "dev": {
+    "complete": {
+      "questions": 720,
+      "flan_f1": 0.46955155569738904,
+      "reasoned_qwen_f1": 0.4991106204840397
+    },
+    "incomplete": {
+      "questions": 1697,
+      "flan_f1": 0.17900767817139562,
+      "reasoned_qwen_f1": 0.16846515136089193
+    }
+  }
+}

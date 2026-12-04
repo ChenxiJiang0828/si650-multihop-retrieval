@@ -1,0 +1,6 @@
+{
+  "questions": 2417,
+  "recomputed": 71,
+  "passage_token_cap": 384,
+  "retrieval": "~/si650_evidence_sets_20261124_frontier/artifacts/retrieval/second_wide/dev.second_100.17.jsonl"
+}

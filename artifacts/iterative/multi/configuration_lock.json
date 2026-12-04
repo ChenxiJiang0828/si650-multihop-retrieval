@@ -1,0 +1,41 @@
+{
+  "chosen": "both:marginal_exact",
+  "cohort": "revision calibration",
+  "rule": "macro hop Complete@5, with overall Complete@5 at least the reference",
+  "eligible": [
+    "both:reference",
+    "both:marginal_exact"
+  ],
+  "priorities": {
+    "both:reference": [
+      0.15623263342999222,
+      0.23872387238723874,
+      0.5830735851362917
+    ],
+    "both:marginal_exact": [
+      0.1640375455635911,
+      0.24789145581224795,
+      0.5847084708470852
+    ],
+    "trained_three:reference": [
+      0.144868151874755,
+      0.22680601393472685,
+      0.5779244591125785
+    ],
+    "trained_three:marginal_exact": [
+      0.15019929582658859,
+      0.2363403006967363,
+      0.5797579757975805
+    ],
+    "latent:reference": [
+      0.14768228347832166,
+      0.22515584891822518,
+      0.576595159515952
+    ],
+    "latent:marginal_exact": [
+      0.14195239259802722,
+      0.22185551888522181,
+      0.5727600537831571
+    ]
+  }
+}

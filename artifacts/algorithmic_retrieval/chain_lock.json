@@ -1,0 +1,5 @@
+{
+  "chosen": "prior",
+  "questions": 1818,
+  "criterion": "best hop-macro Complete@5 with overall completeness and recall guards"
+}

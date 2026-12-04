@@ -1,0 +1,39 @@
+{
+  "counts": {
+    "changed": 566,
+    "f1_increase": 112,
+    "f1_decrease": 56,
+    "complete_added": 74,
+    "complete_lost": 17,
+    "recovered_from_outside_old_pool": 42
+  },
+  "examples": [
+    {
+      "hop": 4,
+      "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the only group larger than Långa nätter's record label is located?",
+      "before": "2",
+      "after": "two",
+      "added_support_titles": [
+        "Sony Music"
+      ]
+    },
+    {
+      "hop": 4,
+      "question": "Who is the child of the Italian navigator who sailed for England and explored the eastern coast of the continent Francisco Bojado's birthplace is located?",
+      "before": "John Cabot",
+      "after": "Sebastian Cabot",
+      "added_support_titles": [
+        "Sebastian Cabot (explorer)"
+      ]
+    },
+    {
+      "hop": 4,
+      "question": "Who is the son of the Italian navigator who explored the eastern coast of the continent Ulises Solís' birthplace is located in for England?",
+      "before": "Prince Luigi Amedeo, Duke of the Abruzzi",
+      "after": "Sebastian Cabot",
+      "added_support_titles": [
+        "Sebastian Cabot (explorer)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,microtype,float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovecaptionskip}{0.35em}
+\setlength{\belowcaptionskip}{0.35em}
+\setlength{\intextsep}{11pt plus 2pt minus 1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\providecommand{\ResultAbstract}{In the progress check, BM25 recovered complete evidence for 7.16\% of questions. Its top-60 pool contained all annotated supports for 23.71\%. The results below document that baseline and the experimental protocol for the remaining comparisons.}
+\providecommand{\RetrievalResults}{Voyager candidate-generation results are pending.}
+\providecommand{\RankingResults}{Voyager reranker results are pending.}
+\providecommand{\DiagnosticResults}{Voyager diagnostic and transfer results are pending.}
+\providecommand{\ReaderResults}{Voyager reader results are pending.}
+\providecommand{\CaseResults}{The checkpoint cases below motivate the decomposition of errors.}
+\providecommand{\ConclusionResults}{The follow-up comparisons quantify the candidate bottleneck and the effects of the two ranking interventions.}
+\IfFileExists{results.tex}{\input{results.tex}}{}
+
+\title{Robust Evidence-Set Reranking for Multi-Hop Retrieval}
+\author{Tianyu Bai \and Chenxi Jiang}
+\date{SI 650 / EECS 549 \quad Fall 2026 \quad Final Report Draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multi-hop search must recover complementary passages under a limited reading budget.
+We study whether evidence-set scoring and training on sets missing a single annotated
+support help a retriever select five passages that cover every support. We pool the
+passages of MuSiQue-Answerable v1.0 into a shared corpus and evaluate all 2,417
+official development questions. A two-by-two design varies cross-passage interactions
+and negative composition on the same retrieved candidate sets.
+\ResultAbstract
+\end{abstract}
+
+\section{Introduction}
+Individually relevant paragraphs can occupy a reader's context while leaving out a
+necessary link. For example, a question about who created the borders of the continent
+containing a Congolese drainage river requires passages identifying the river, locating
+it in Africa, and describing the role of European imperial powers. Searching for the
+drainage terms can return several versions of one link without covering the rest of the
+chain. This matters when a search system supplies a fixed number of passages to a person
+or a question-answering model.
+
+We ask three questions. How much of the failure to retrieve all annotated supports occurs
+in passage retrieval, set generation, or scoring? Does cross-passage attention improve
+selection once the candidates are held fixed? Does substituting a single support in an
+otherwise complete set provide a better training signal than replacing multiple supports?
+The last two questions motivate a factorial experiment and a controlled missing-support
+diagnostic.
+
+\section{Retrieval Task and Data}
+The system receives the original natural-language question and the shared corpus. Each
+prediction contains exactly five distinct paragraph IDs. We use the dataset's support
+annotations to judge whether a prediction contains each required ID. Question
+decompositions, answers, and hop metadata supply offline supervision and evaluation.
+The retrieval and test-time scoring stages receive only question text and passages.
+
+We use MuSiQue-Answerable v1.0 \cite{musique}, distributed under CC BY 4.0. We normalize titles and paragraph text
+with Unicode NFKC and whitespace collapsing. We deduplicate by the full title and
+paragraph text and assign each pair a SHA-256 ID. Distinct paragraph texts under the
+same title retain distinct IDs. The shared corpus contains 101,958 passages drawn
+from 447,039 paragraph occurrences in the official train and dev files. The median
+passage length is 65 word tokens, including its title. There are 6,404 annotated
+dev support occurrences. Unjudged paragraphs in the shared corpus may offer equivalent
+evidence.
+
+\begin{table}[H]
+\centering\small
+\caption{Official question counts and the group-disjoint internal cohorts used on Voyager.}
+\label{tab:data}
+\begin{tabular}{lrrrr}
+\toprule
+Source or cohort & 2-hop & 3-hop & 4-hop & Total\\
+\midrule
+Official train & 14,376 & 4,387 & 1,175 & 19,938\\
+Fitting cohort & 4,326 & 1,320 & 354 & 6,000\\
+Internal tune cohort & 1,726 & 248 & 55 & 2,029\\
+Official dev evaluation & 1,252 & 760 & 405 & 2,417\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Source subquestion IDs form a graph in which questions that share a source belong to
+the same connected component. The official train and dev source IDs are disjoint.
+We reconstruct the internal cohorts at the checkpoint's sizes with seed 650, taking
+whole components for tuning and sampling a hop-stratified fit cohort from the remaining
+components. The checkpoint recorded its original ID lists in a separate data package.
+The derived split therefore carries its own published manifest. Indexing official dev
+passage text defines the shared corpus. Official dev query labels are used for scoring
+frozen systems. The official test split stays outside the experiment.
+
+\section{Methods}
+\subsection{Passage Retrieval and Candidate Sets}
+The progress-check BM25 baseline \cite{progress} indexes the title and text once each
+using Unicode word tokens and case folding. We retain $k_1=1.2$, $b=0.75$,
+$\log(1+(N-df+0.5)/(df+0.5))$ IDF, one contribution per distinct query term, and
+first-occurrence passage order for ties. Whole-corpus random and BM25-pool random
+draw five passages uniformly without replacement over seeds 17, 29, and 43. The
+second random baseline uses BM25's 60 passages.
+
+The candidate pilot compares BM25, a frozen all-MiniLM-L6-v2 bi-encoder, one-round
+rank fusion, and sparse or hybrid retrieval with two or four total rounds.
+The bi-encoder mean-pools attention-masked tokens and ranks the pooled corpus by
+cosine similarity. The hybrid initializer combines sparse and dense ranks with
+reciprocal-rank fusion \cite{rrf}. For the subsequent rounds, each active branch
+uses a retrieved paragraph to identify a new named phrase matching a corpus title.
+When title matching yields no new phrase, we use high-IDF words from the paragraph.
+The original question stays in every expanded sparse query. Up to three
+distinct-title branches are continued through the prescribed round limit.
+The final pool has 60 documents. A direct-retrieval prefix and top branch results
+are preserved before filling the remaining places by rank score.
+
+The set generator proposes distinct groups of five documents from each pool.
+It combines leading passage ranks, retrieval-path bundles, different penalties
+for duplicate titles, and deterministic replacements of a member of the top-five
+set. The pilot compares coverage at 16 and 32 proposed sets. We freeze the
+retrieval variant by set coverage on internal 2- and 3-hop tune queries, breaking
+ties by pool coverage and the declared variant order. For the reranker experiment,
+we reserve a slot in the same 32-set budget for the frozen MS MARCO cross-encoder's
+independent top five if the set is absent. We then reuse the resulting ordered list
+for all four cells. We also score unconstrained independent top five as a separate
+comparison on the same 60 passages.
+
+\subsection{Independent and Joint Scoring}
+The frozen MS MARCO MiniLM-L6-v2 cross-encoder reads the question with one titled
+passage at a time under a 224-token cap. Its final [CLS] vector and pretrained
+relevance logit are cached. Both ranking heads project the 385 features to 128
+dimensions and use the same four-head attention, feed-forward block, and scalar
+output projection. The joint head allows attention across the five passage
+representations before averaging their scores. The independent head applies
+the same block to each passage in isolation. Its set score is the mean of
+five independently obtained scores. Thus the independent system can cache
+one head score for every passage in the pool while the joint head reevaluates each
+proposed set. Neither head uses passage positional embeddings.
+
+\subsection{Matched Ranking Supervision}
+Each fitting question contributes four positive sets. A positive consists of
+all annotated supports and enough retrieved fillers to reach five passages.
+We sample from the top twelve eligible fillers, prioritizing retrieved local
+non-supports. For a regular negative we replace two supports. For a
+missing-link negative we replace one. The remaining supports and the fillers
+stay in their original slots. Replacements come from the same 60-passage
+retrieval pool. We prioritize comparable word counts, highly ranked passages,
+and known local non-supports. The replacement audit records rank, length
+matching, and whether the distractor had a local non-support annotation.
+We shuffle positive-set order before constructing the matched negatives.
+
+\begin{table}[H]
+\centering\small
+\caption{Factorial design. The mixture replaces two of four regular pairs per question with one-support replacements.}
+\label{tab:cells}
+\begin{tabular}{lcc}
+\toprule
+Scoring & Regular negatives & Mixed negatives\\
+\midrule
+Independent & A & B\\
+Joint & C & D\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All cells use the same 6,000 questions, sets, pair counts, seeds, optimizer, and
+pairwise loss $\operatorname{softplus}(s(q,S^-)-s(q,S^+))$. AdamW runs for six
+epochs with a learning rate of $7\times10^{-4}$, weight decay 0.01, and batches
+of 256 pairs. Each checkpoint is selected by internal tune Complete@5, with
+Support Recall@5 as the first tie-break. We report the architecture effects
+$C-A$ and $D-B$, the negative effects $B-A$ and $D-C$, and the interaction
+$(D-C)-(B-A)$.
+
+\section{Evaluation}
+Let $G_q$ be the annotated supports and $S_q$ the five returned passages.
+Complete@5 averages $\mathbf{1}[G_q\subseteq S_q]$, Support Recall@5 averages
+$|G_q\cap S_q|/|G_q|$, and Support F1@5 averages
+$2|G_q\cap S_q|/(|G_q|+5)$. We report results over all 2,417 dev questions and
+within each hop group. We also count questions whose pool contains all supports,
+whose proposed sets include at least one complete set, and whose chosen set is
+complete. The resulting ceiling relation is
+\[
+\text{Complete@5}\ \leq\ \text{Set Complete@32}\ \leq\ \text{Pool Complete@60}.
+\]
+Conditional selection accuracy is the fraction with a complete prediction among
+questions with a complete proposed set. We average over three training seeds and
+use a paired 2,000-replicate bootstrap over the 544 source-question components
+for uncertainty. Bootstrap intervals describe variation over questions and
+components, conditional on the trained models. Each interval describes one paired contrast. Seed variability is recorded
+separately.
+
+Our missing-link diagnostic pairs the same complete dev set with each of two
+counterfactuals, one omitting an intermediate support and one omitting the
+last decomposition support. Both replace one passage under the same length-and-rank
+rule. This diagnostic uses annotated sets and is scored separately from
+retrieval. A transfer run fits D on only 2- and 3-hop examples, with a
+size-matched all-hop D as the control. Both transfer models select checkpoints
+using only 2- and 3-hop tuning questions. The transfer comparison uses the 405
+held-out four-hop questions. A downstream check applies one frozen FLAN-T5-base
+reader with a fixed prompt and decoding rule to the same five-passage outputs,
+using a predeclared representative seed of 17. We score exact match and token F1
+against the answer and its aliases.
+
+\section{Results}
+\subsection{Baseline Replay}
+\begin{table}[H]
+\centering\small
+\caption{Baseline replay on 2,417 official dev questions. The displayed values match the November 8 progress check.}
+\label{tab:checkpoint}
+\begin{tabular}{lrr}
+\toprule
+System & Complete@5 (\%) & Recall@5 (\%)\\
+\midrule
+Random corpus & 0.00 & 0.00\\
+BM25 & 7.16 & 39.20\\
+Random BM25 pool & 0.15 & 4.78\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The checkpoint's top-60 BM25 pool contains all evidence for 573 of 2,417
+questions. Its top five cover 173 questions, comprising 168 two-hop,
+five three-hop, and zero four-hop questions. Six of the 405 four-hop
+questions have complete top-60 coverage. The earlier bootstrap interval for
+BM25 Complete@5 is 5.48--9.11\%. These counts identify missing passages as
+a substantial failure point before set construction.
+
+\subsection{Retrieval and Candidate Coverage}
+\RetrievalResults
+
+\subsection{Controlled Reranking}
+\RankingResults
+
+\subsection{Missing Evidence and Hop Transfer}
+\DiagnosticResults
+
+\subsection{Downstream Answering}
+\ReaderResults
+
+\section{Error Analysis and Limitations}
+\CaseResults
+
+In the checkpoint, the top five for a question about a military expedition in
+the province south of Zhejiang contain several Zhejiang passages. The missing
+Hokkien support is present farther down the pool. In a question about the
+country represented by Zaw Win Thet, the relevant Names of Myanmar passage is
+absent from the whole BM25 pool. These examples illustrate different stages at
+which the same strict metric can fail.
+
+Exact passage-ID matching can penalize a paraphrase or an alternative valid
+evidence path. The shared corpus is built from benchmark contexts, so its
+coverage and latency describe this derived collection. Further work would be
+required to establish performance over a full Wikipedia index or at different
+context budgets. The learned attention operates over passage representations.
+Interactions inside the frozen encoder are limited to each question-passage
+pair. Corrupted training sets retain benchmark-specific artifacts, such as a
+shared filler distribution. Hop groups differ in sample size and composition,
+and the reported subgroup comparisons reflect those differences.
+
+\section{Related Work}
+MuSiQue composes linked single-hop questions and filters shortcut cases
+\cite{musique}. HotpotQA annotates support sentences for bridge and comparison
+questions \cite{hotpot}, and 2WikiMultiHopQA adds evidence paths built from
+structured and unstructured sources \cite{twowiki}. We retain paragraph IDs as
+the retrieval unit. BeamDR forms dense chains incrementally \cite{beamdr},
+IRCoT interleaves intermediate reasoning with retrieval \cite{ircot}, and
+Beam Retrieval trains a multi-hop retriever while retaining multiple partial
+hypotheses \cite{beam}. These methods motivate retaining more than one search
+path. We isolate set scoring on fixed candidates. Gao et al.\ show that
+traditional rerankers can underuse stronger upstream retrieval and motivate
+training against localized hard negatives \cite{gao}. Our intervention
+controls how many annotated supports are omitted from a retrieved-looking set.
+
+\section{Conclusion}
+\ConclusionResults
+
+\section{Reproducibility}
+The Voyager run stores the release hash, source split hashes, exact fit and tune
+IDs, candidate settings, model revisions, pair-mining audit, seed-level
+checkpoints, predictions, and code. Candidate generation reads the text-only
+query files. Persistent artifacts include the chosen candidate sets and
+the results needed to regenerate the tables. Frozen embeddings and temporary
+model files can be regenerated. Latency includes the stages identified in
+the corresponding table notes and is specific to the observed RTX 2080 Ti
+hardware.
+
+\begin{thebibliography}{10}
+\small
+\bibitem{progress} Tianyu Bai and Chenxi Jiang. 2026. \emph{Robust Evidence-Set Reranking for Multi-Hop Retrieval}. SI 650 / EECS 549 project progress check.
+\bibitem{musique} Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal. 2022. \href{https://aclanthology.org/2022.tacl-1.31/}{MuSiQue: Multihop Questions via Single-hop Question Composition}. TACL, 10:539--554.
+\bibitem{hotpot} Zhilin Yang et al. 2018. \href{https://aclanthology.org/D18-1259/}{HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering}. EMNLP.
+\bibitem{twowiki} Xanh Ho, Anh-Khoa Duong Nguyen, Saku Sugawara, and Akiko Aizawa. 2020. \href{https://aclanthology.org/2020.coling-main.580/}{Constructing a Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps}. COLING.
+\bibitem{beamdr} Chen Zhao, Chenyan Xiong, Jordan Boyd-Graber, and Hal Daum\'e III. 2021. \href{https://aclanthology.org/2021.naacl-main.368/}{Multi-Step Reasoning Over Unstructured Text with Beam Dense Retrieval}. NAACL.
+\bibitem{ircot} Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal. 2023. \href{https://aclanthology.org/2023.acl-long.557/}{Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions}. ACL.
+\bibitem{beam} Jiahao Zhang, Haiyang Zhang, Dongmei Zhang, Yong Liu, and Shen Huang. 2024. \href{https://aclanthology.org/2024.naacl-long.96/}{End-to-End Beam Retrieval for Multi-Hop Question Answering}. NAACL.
+\bibitem{gao} Luyu Gao, Zhuyun Dai, and Jamie Callan. 2021. \href{https://arxiv.org/abs/2101.08751}{Rethink Training of BERT Rerankers in Multi-Stage Retrieval Pipeline}. ECIR.
+\bibitem{rrf} Gordon V. Cormack, Charles L. A. Clarke, and Stefan B\"uttcher. 2009. \href{https://doi.org/10.1145/1571941.1572114}{Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods}. SIGIR.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,40 @@
+{
+  "by_answer_passage": {
+    "last_00": {
+      "questions": 296,
+      "initial_f1": 0.23349606474606474,
+      "revised_f1": 0.18469272844272844
+    },
+    "last_01": {
+      "questions": 52,
+      "initial_f1": 0.2608058608058608,
+      "revised_f1": 0.6937799380107073
+    },
+    "last_10": {
+      "questions": 36,
+      "initial_f1": 0.6734836285560923,
+      "revised_f1": 0.3093915343915344
+    },
+    "last_11": {
+      "questions": 149,
+      "initial_f1": 0.6969236952458429,
+      "revised_f1": 0.7008238219647616
+    }
+  },
+  "counterexamples": [
+    {
+      "id": "2hop__252311_366220",
+      "question": "Who founded the company that distributed the film UHF?",
+      "before": "Mike Medavoy",
+      "after": "Carl Laemmle",
+      "removed_support_title": "Mike Medavoy"
+    },
+    {
+      "id": "2hop__574419_270105",
+      "question": "What is the seat of the county where Van Hook Township is located?",
+      "before": "Stanley",
+      "after": "Minot",
+      "removed_support_title": "Mountrail County Courthouse"
+    }
+  ]
+}

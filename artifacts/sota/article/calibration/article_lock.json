@@ -1,0 +1,8 @@
+{
+  "chosen": "reference",
+  "eligible": [
+    "reference",
+    "coarse"
+  ],
+  "rule": "calibration macro Complete@5 with overall at least the reference"
+}

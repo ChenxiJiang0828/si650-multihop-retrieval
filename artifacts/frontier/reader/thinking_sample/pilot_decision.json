@@ -1,0 +1,16 @@
+{
+  "advance": false,
+  "questions": 360,
+  "valid": 358,
+  "with_reasoning": 360,
+  "reasoning_budget": 112,
+  "f1_change": {
+    "delta": -0.004839506172839506,
+    "ci95": [
+      -0.018619116186939535,
+      0.021639199315003604
+    ],
+    "groups": 39,
+    "questions": 360
+  }
+}

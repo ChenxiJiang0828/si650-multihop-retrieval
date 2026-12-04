@@ -1,0 +1,23 @@
+{
+  "train": {
+    "pairs": 83462,
+    "truncated": 7990,
+    "support_pairs": 14028,
+    "support_truncated": 1712,
+    "max_query_tokens": 53
+  },
+  "tune": {
+    "pairs": 122691,
+    "truncated": 8266,
+    "support_pairs": 4416,
+    "support_truncated": 448,
+    "max_query_tokens": 47
+  },
+  "dev": {
+    "pairs": 147039,
+    "truncated": 14769,
+    "support_pairs": 6404,
+    "support_truncated": 832,
+    "max_query_tokens": 60
+  }
+}

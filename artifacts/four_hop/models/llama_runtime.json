@@ -1,0 +1,13 @@
+{
+  "tag": "b12683",
+  "assets": [
+    {
+      "name": "llama-b12683-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "sha256": "sha256:542c4751620d8291654d6c408beb3dbc9c48f70f6f7e4cfc0a73bbf7d8cf4679"
+    },
+    {
+      "name": "cudart-llama-b12683-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "sha256": "sha256:13b0d9bf2e6d106e1508c6434fc1b7f75592e82a4d96e4a38ceb299e82a3a03d"
+    }
+  ]
+}

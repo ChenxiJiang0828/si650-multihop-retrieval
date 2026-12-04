@@ -1,0 +1,6 @@
+{
+  "questions": 1818,
+  "selected": 382,
+  "anchor_and_target": 390,
+  "otherwise": "highest whole-question Qwen reranker score"
+}

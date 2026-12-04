@@ -1,0 +1,149 @@
+% Generated from locked measured results.
+
+\newcommand{\RunSummary}{%
+On 2,417 official development questions, the original hybrid pool covers all supports for 44.56\% of questions, and the joint mixed-negative system covers 16.48\% in its final five. On a separate 2,451-question source-disjoint assessment from official train, widening the proposed sets' coverage at the same budget changes complete-set availability by +2.28 percentage points. Applying the same fitted scorer changes final completeness by +0.03 points. The revised intermediate-removal training changes joint Complete@5 by +0.11 points.
+}
+
+\newcommand{\IntroEvidence}{%
+We first reproduce the earlier baseline and benchmark four matched rerankers. We then lock a new source-disjoint assessment, test changes to retrieval and set coverage, and evaluate an intermediate-removal training condition. The original best cell reaches 16.48\% Complete@5 compared with 7.16\% for BM25. The follow-up shows how a candidate generator can expose more complete sets under the same budget, while also quantifying how much of that opportunity the ranker uses.
+}
+
+\newcommand{\DataResults}{%
+\begin{table}[H]
+\centering\small
+\caption{Data and source-component counts. The three revision cohorts are drawn from official train.}
+\label{tab:data}
+\begin{tabular}{lrrrrr}
+\toprule
+Cohort & 2-hop & 3-hop & 4-hop & Total & 4-hop groups\\
+\midrule
+Official train & 14,376 & 4,387 & 1,175 & 19,938 & 22\\
+Official development & 1,252 & 760 & 405 & 2,417 & 30\\
+Revision fitting & 4,050 & 1,400 & 550 & 6,000 & 4\\
+Revision calibration & 1,050 & 580 & 188 & 1,818 & 5\\
+Revision assessment & 1,326 & 777 & 348 & 2,451 & 13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The progress-check replay uses the official dev set. The original training run reconstructed its 6,000 fitting and 2,029 calibration IDs at seed 650. The revision uses seed 1124 and places source components in separate fitting, calibration, and assessment groups. Group assignment uses question IDs, source IDs, and hop counts. The largest connected train component, with 504 four-hop questions, is assigned to fitting. The revision checkpoints are fit afresh on the revision cohort. The assessment was held out from revision fitting and selection. Its IDs include 668 earlier fitting questions and 367 earlier calibration questions. The original fitted weights are outside the revision comparison. The full official dev corpus is indexable in both studies.
+}
+
+\newcommand{\OriginalResults}{%
+\begin{table}[H]
+\centering\small
+\caption{Original systems on the 2,417 official dev questions (\%).}
+\label{tab:original}
+\begin{tabular}{lrrr}
+\toprule
+System & Complete@5 & Recall@5 & Support F1\\
+\midrule
+BM25 & 7.16 & 39.20 & 25.65\\
+Selected pool rank & 11.21 & 44.21 & 28.87\\
+Frozen passage scoring & 15.31 & 48.97 & 31.99\\
+A Independent, regular & 15.65 & 50.67 & 33.28\\
+B Independent, mixed & 15.47 & 50.26 & 32.99\\
+C Joint, regular & 16.22 & 50.89 & 33.43\\
+D Joint, mixed & 16.48 & 51.09 & 33.58\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three-seed random corpus baseline rounds to 0.00\% Complete@5. Randomly selecting within BM25's top 60 gives 0.15\%. The BM25 pool ceiling is 23.71\% and the two-round hybrid pool reaches 44.56\%. Its final shared proposals reach 29.91\%. The original D--B gain is +1.01 points (95\% interval [+0.17, +1.87]) and D--C is +0.26 points (95\% interval [-0.28, +0.80]). Only 3 of the 405 four-hop questions have a complete proposal. The read-only audit finds 354 questions with full pool evidence and incomplete proposals. For 247, at least one annotated paragraph appears in none of the 32 sets. In the other 107, the annotated paragraphs appear across sets.
+}
+
+\newcommand{\LockedResults}{%
+Calibration selects two-round hybrid + coverage. On assessment, the coverage generator expands the median union of offered paragraphs from 25 to 44 on the same 60-passage pool. Before the frozen top-five slot is added, its Set Complete@32 is 33.05\%, compared with 30.52\% for the original generator. With the common slot, the change is +2.28 points (95\% interval [+1.15, +4.00]).
+
+\begin{table}[H]
+\centering\small
+\caption{Fixed-budget assessment ablation (\%). The same three D checkpoints and frozen top-five slot rule apply to every row.}
+\label{tab:fixed-score}
+\begin{tabular}{lrrrrr}
+\toprule
+Pool and proposal strategy & Pool & Set & 3-hop set & 4-hop set & D Complete@5\\
+\midrule
+Two-round hybrid & 42.15 & 31.82 & 10.17 & 1.15 & 18.24\\
+Two-round hybrid + coverage & 42.15 & 34.11 & 11.07 & 1.15 & 18.26\\
+Multi-path & 41.41 & 32.68 & 11.71 & 2.01 & 19.00\\
+Multi-path + coverage & 41.41 & 34.92 & 12.23 & 2.01 & 18.85\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The same-scorer Complete@5 difference for the coverage generator is +0.03 points (95\% interval [-0.53, +0.55]). On a 64-question single-query benchmark, the original variant takes 65.5 ms median and 78.1 ms at p95. The selected coverage variant takes 69.8 and 82.9 ms on an RTX 2080 Ti, including retrieval, cross-encoding, and set scoring with warmed models.
+}
+
+\newcommand{\CoverageCaption}{%
+Pool availability, proposal availability, and final D selection for the calibration-selected pipeline. Counts and percentages refer to the same assessment questions.
+}
+
+\newcommand{\RevisionRankResults}{%
+\begin{table}[H]
+\centering\small
+\caption{Revised assessment on the locked proposal list (\%). Learned systems average three seeds.}
+\label{tab:ranking}
+\begin{tabular}{lrrrrr}
+\toprule
+System & Complete@5 & Recall@5 & Conditional & 3-hop complete & 4-hop complete\\
+\midrule
+BM25 & 7.63 & 39.35 & -- & 1.03 & 0.00\\
+Selected pool rank & 14.40 & 47.00 & 42.22 & 2.45 & 0.00\\
+Frozen passage scoring & 16.16 & 50.93 & 47.37 & 3.09 & 0.00\\
+A Independent, regular & 18.06 & 52.17 & 52.95 & 4.12 & 0.00\\
+B Independent, mixed & 17.86 & 52.44 & 52.35 & 4.03 & 0.00\\
+C Joint, regular & 18.16 & 52.95 & 53.23 & 4.12 & 0.00\\
+D Joint, mixed & 18.26 & 52.87 & 53.55 & 4.08 & 0.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cell D has the highest observed mean learned Complete@5. The D--B difference is +0.41 points (95\% interval [-0.42, +1.09]). For the missing-intermediate contrast D--C, the difference is +0.11 points (95\% interval [-0.35, +0.53]). D improves on the frozen scorer by +2.11 points (95\% interval [+0.71, +3.68]). The revision mined 9,044 fitting positive slots from real proposals out of 24,000. Of 12,000 assigned missing-link slots, 431 are real one-passage swaps in the proposal lists. The lexical cue remains in 11,909 of the assigned slots.
+}
+
+\newcommand{\DiagnosticAndReader}{%
+On 2,445 assessment questions with an answer alias present before and after an intermediate omission, C ranks the complete set higher on 88.07\% and D on 90.03\%. The paired difference is +1.96 points (95\% interval [+1.03, +2.91]). This matches answer-string presence at the raw-passage level. Both models still receive the same token cap.
+
+On 348 four-hop questions, the short-hop and size-matched all-hop fits reach 0.00\% and 0.00\% Complete@5. Only 4 questions have a complete proposal. The upstream calibration uses four-hop data, so this comparison concerns reranker transfer.
+
+\begin{table}[H]
+\centering\small
+\caption{Fixed FLAN-T5-base answer scores (\%). Evidence uses the seed-17 outputs. The gold reference retains the five-passage budget.}
+\label{tab:reader}
+\begin{tabular}{lrrr}
+\toprule
+Reader evidence & Answer EM & Answer F1 & 4-hop F1\\
+\midrule
+BM25 & 11.26 & 17.95 & 26.05\\
+Frozen passage scoring & 17.79 & 25.29 & 30.27\\
+C Joint, regular & 18.24 & 25.70 & 30.28\\
+D Joint, mixed & 18.73 & 26.19 & 30.41\\
+All gold supports + fillers & 37.70 & 46.70 & 58.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reader greedily decodes at most 16 new tokens and receives the same prompt and a 148-token allowance for each passage. A stable passage order keeps input construction fixed. For the gold-evidence reference we use every annotated support and fill the remaining slots from the retrieved pool. EM and F1 take the best normalized match over answer aliases.
+}
+
+\newcommand{\DiscussionEvidence}{%
+The original error audit points to a design issue in proposal search. Increasing the number of distinct offered paragraphs under the same list size gives a +2.28-point change in feasibility. The revised generator gives 86 questions a complete proposal and loses it for 30 others. On the newly feasible questions, D picks a complete set in 7.36\% of question-seed pairs. The remaining choice errors explain why the aggregate improvement in final completeness is small.
+
+Four-hop recall is still constrained upstream. The selected method has 23 complete pools and only 4 complete proposal lists. A few query groups drive the feasible comparison. The cross-encoder cap truncates 910 of 6,375 assessment support encodings. The role-matched diagnostic isolates some effects of answer visibility, while the training mixture still includes many synthetic sets from questions with sparse proposals.
+
+With the same five slots, FLAN-T5-base reaches 46.70\% Answer F1 from complete annotated evidence and 26.19\% from D's retrieved evidence. The gold-reference gap highlights downstream room for better retrieval. The remaining errors with gold supports also expose the reader and its text budget as limits on answering.
+}
+
+\newcommand{\OtherTrials}{%
+In the original benchmark, the four-round hybrid variant reached 42.86\% pool completeness, compared with 44.56\% for two rounds. Additional lexical expansion can reinforce a prominent entity without bringing in the missing connection.
+
+The revised multi-path retriever keeps more endpoints and weakens already-covered query words. At the same budget its overall pool completeness is 41.41\% and its four-hop pool completeness is 5.17\%, compared with 6.61\% for the two-round pool. Under the common scorer, multi-path retrieval reaches 19.00\% Complete@5 on assessment. The calibration criterion had already selected the two-round pool on the strength of its combined three-/four-hop pool coverage.
+}
+
+\newcommand{\ConclusionEvidence}{%
+A five-passage limit exposes failures in both retrieval and combination search. We reproduce the benefit of hybrid expansion on the official dev cohort and measure a +2.28-point change in complete-set availability under the same 60-passage and 32-set limits on the new assessment. The matching final Complete@5 difference is +0.03 points. The largest remaining challenge is gathering enough intermediate links for longer questions.
+}
+
+\newcommand{\TeamEvidence}{%
+Tianyu Bai prepared the project progress check. Follow-up runs were conducted through Chenxi Jiang's Voyager workspace with generative-AI assistance. Individual attributions for research design, data preparation, implementation, and writing are pending team confirmation.
+}

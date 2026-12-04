@@ -1,0 +1,150 @@
+\subsection{Evidence-Chain Search and Set-Outcome Ranking}
+\label{sec:chain-ranking}
+On the 580 three-hop calibration questions, the seed-17 pool has all
+annotated evidence for 205 questions. A complete proposal exists for
+127, and the system selects one for 49. The three stages therefore
+call for separate improvements. We retain the 60-passage pool and
+explore better candidate sets and selection.
+
+We fit an answer-passage predictor, backward transition scorer, and
+hop-count predictor on 6,000 questions. The scorer uses the frozen
+context representation of each passage and the question embedding.
+At each chain length from two to four, a beam retains 32 paths. The
+mass of a path is the product of the learned terminal, transition,
+and length probabilities. We combine permutations and normalize over
+the retained hypotheses. A five-passage set receives the mass of all
+retained chains lying inside it, with a small reward for individual
+supports. This is related to beam-based multi-hop retrieval and work
+on complementary evidence~\cite{beam,sggain}. It proposes up to 32
+additional sets alongside the existing 32.
+
+On calibration, expanding the menu raises complete proposal
+availability from 48.62\% to 53.54\%. The gain on three-hop questions
+is 5.69 points. Choosing by the chain score alone yields 28.18\%
+Complete@5, versus 30.31\% for the previous selector. We fit a
+set-outcome model on the expanded lists. It predicts complete coverage,
+fractional support recall, and answer-passage inclusion. Its inputs
+include pooled passage representations, chain mass, support and
+answer-passage scores, and the original contextual set score. The
+calibration-selected decision combines 40\% learned utility with
+60\% of the earlier contextual and Qwen score. A replacement must
+exceed the incumbent by 0.40 on this standardized scale.
+
+\begin{table}[H]
+\centering\small
+\caption{Beam proposals with the learned outcome ranker on all 2,417
+official development questions. Retrieval averages three seeds.
+Answer F1 uses the same 35B reader and cap of five passages.}
+\label{tab:outcome-ranking}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Recall@5 (\%)} & \multicolumn{2}{c}{Complete@5 (\%)}
+  & \multicolumn{2}{c}{Answer F1 (\%)} \\
+Index & Before & After & Before & After & Before & After \\
+\midrule
+Development only & 65.41 & 65.94 & 34.08 & 34.49 & 47.05 & 46.87 \\
+Train and development & 59.46 & 60.20 & 28.11 & 28.31 & 41.60 & 41.38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired recall gains are 0.52 points ([+0.11, +0.92]) and 0.74
+([+0.27, +1.17]). Complete@5 gains are smaller and the intervals
+include zero. The answer F1 changes are $-0.18$ ([$-0.93$, +0.60])
+and $-0.21$ ([$-1.02$, +0.57]) points. Replaying answer selection
+on 360 calibration questions gives 47.65\% F1 for the original
+five passages and 47.07\% for the learned ranker. Simple guards
+that keep the highest-scoring passage, or allow only one change,
+also score below the original answer policy on this panel.
+
+Of the 533 development-only inputs that change at seed 17, 52
+recover the annotated answer passage and 36 lose it. F1 on those
+36 questions falls from 67.35\% to 30.94\%. For example, when
+asked who founded the company that distributed \emph{UHF}, one
+replacement drops the Mike Medavoy paragraph and the reader gives
+another founder's name. The new ranker offers candidate evidence
+for further search. The earlier two-search result supplies the
+default set for answering.
+
+
+\subsubsection{Searching for Two Missing Relations}
+The planner examines the learned ranker's selected passages and the
+earlier searches. It proposes up to two standalone questions, each
+anchored to an exact name or title in the presented text. We reject
+near-duplicates of earlier searches and reject anchors absent from the
+passages. Sparse and dense retrieval seek matches for each new
+question in the declared index. We interleave their results and add
+up to eight candidates while retaining a 60-passage pool and
+protecting both incumbent choices. Single and joint substitutions
+produce candidate sets. This conditions later evidence on the
+available bridge, as in the motivation for BridgeRAG~\cite{bridgerag}.
+
+A new target receives a positive relation score only when its anchor
+is also in the set. The joint bonus assigns two actions to distinct
+passages. A replacement must exceed the scores of both incumbent sets
+by 0.28 after the bonus. The earlier two-search set serves as the
+default. Comparison weights are selected on calibration. At weight
+1.0, using the strongest single action gives 32.84\% Complete@5 and
+scoring both gives 32.88\%. The larger joint bonus of 1.5 is selected.
+
+On 1,818 calibration questions, the planner produces one or two
+accepted actions on 1,237. It produces two on 385. Complete Pool@60
+rises from 58.53\% to 61.22\%. Complete@5 rises from 30.31\% to
+33.19\% (paired +2.88 points, [+1.78, +4.46]), and Recall@5 rises
+from 62.68\% to 64.39\%. At seed 17, the method changes 321 sets.
+Ninety-three use only the second new action and twelve match both to
+distinct passages. The second query mainly supplies an alternative
+way to recover missing evidence. Routing by predicted hop count
+retains part of the calibration gain, and calibration selects
+planning on every question.
+
+
+On the development-only index, Recall@5 is 67.10\% and Complete@5
+is 36.56\%, up from 65.41\% and 34.08\%. The paired completeness
+gain is +2.48 points ([+1.78, +3.25]). Four-hop completeness rises
+from 1.32\% to 2.30\%. With the same 35B reader, F1 is 48.48\%
+and exact match is 37.94\%. The F1 gain over the two-search system
+is +1.43 points ([+0.76, +2.17]). This result is 0.59 points above
+the F1 reported by G-reasoner in its full-development comparison.
+The two systems share the question and corpus scope, and inference
+budgets differ~\cite{greasoner}.
+
+At seed 17 the new method changes 399 inputs. It recovers at least
+one annotated support absent from the previous 60-passage pool in
+41 cases. In one four-hop example, the reader previously gives
+John Cabot when asked for the navigator's child. The new search
+uses John Cabot as the anchor, retrieves the \emph{Sebastian Cabot
+(explorer)} paragraph, and the reader gives Sebastian Cabot.
+
+
+\begin{table}[H]
+\centering\small
+\caption{The two-query repair replays all 2,417 questions. Both
+conditions keep 60 pool passages and give the same reader five.}
+\label{tab:multibridge}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Recall@5 (\%)} & \multicolumn{2}{c}{Complete@5 (\%)}
+  & \multicolumn{2}{c}{Answer F1 (\%)} \\
+Index & Prior & Repair & Prior & Repair & Prior & Repair \\
+\midrule
+Development only & 65.41 & 67.10 & 34.08 & 36.56 & 47.05 & 48.48 \\
+Train and development & 59.46 & 61.30 & 28.11 & 30.44 & 41.60 & 43.53 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The wide-index pool's completeness grows from 56.85\% to 60.32\%.
+Recall@5 and Complete@5 reach 61.30\% and 30.44\%, respectively.
+The paired gains are +1.84 [+1.30, +2.36] and +2.33 [+1.47, +3.26]
+points. Answer F1 reaches 43.53\%, a paired change of +1.93 [+1.02, +2.87]
+points. The 35B reader regenerates 566 inputs. The planner
+reuses 84 responses because the question,
+previous searches, and presented paragraphs match exactly.
+The search and scoring still use each index independently.
+
+On development-only, the F1 gain is largest on two-hop questions
+(54.19\% to 56.51\%). Four-hop answer F1 is 29.30\%, and the
+paired interval over that subgroup spans zero. The intervals for
+within-system changes use paired resampling by source group. The
+comparison with the published G-reasoner score uses point estimates.

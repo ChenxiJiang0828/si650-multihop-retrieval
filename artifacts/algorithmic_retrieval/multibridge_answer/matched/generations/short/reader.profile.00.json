@@ -1,0 +1,18 @@
+{
+  "shard": 0,
+  "questions": 99,
+  "seconds": 55.32944481098093,
+  "doc_limit": 384,
+  "style": "short",
+  "concurrent_requests": 4,
+  "valid": 98,
+  "finished_at_limit": 1,
+  "with_reasoning": 0,
+  "input_tokens": 80069,
+  "output_tokens": 1559,
+  "model": {
+    "model": "ggml-org/Qwen3.6-35B-A3B-GGUF",
+    "revision": "52f9f9b8052fb9c8b69bba4a95eda0f319ac3d2a",
+    "file": "Qwen3.6-35B-A3B-Q4_K_M.gguf"
+  }
+}

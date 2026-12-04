@@ -1,0 +1,110 @@
+{
+  "chosen": "every_question",
+  "eligible": 0.0,
+  "policies": {
+    "every_question": {
+      "threshold": 0.0,
+      "requested": 1818,
+      "metrics": {
+        "all": {
+          "questions": 1818,
+          "complete": 0.3318665199853316,
+          "recall": 0.643869942549809,
+          "support_f1": 0.4142438053329107,
+          "answer_passage": 0.5487715438210488
+        },
+        "2": {
+          "questions": 1050,
+          "complete": 0.5066666666666666,
+          "recall": 0.7323809523809522,
+          "support_f1": 0.4185034013605408,
+          "answer_passage": 0.5904761904761904
+        },
+        "3": {
+          "questions": 580,
+          "complete": 0.10919540229885055,
+          "recall": 0.5371647509578539,
+          "support_f1": 0.40287356321839063,
+          "answer_passage": 0.5091954022988505
+        },
+        "4": {
+          "questions": 188,
+          "complete": 0.042553191489361694,
+          "recall": 0.47872340425531923,
+          "support_f1": 0.4255319148936168,
+          "answer_passage": 0.43794326241134757
+        }
+      }
+    },
+    "three_quarters": {
+      "threshold": 0.006875438033603132,
+      "requested": 1363,
+      "metrics": {
+        "all": {
+          "questions": 1818,
+          "complete": 0.32178217821782157,
+          "recall": 0.6396375748685963,
+          "support_f1": 0.41185805088445016,
+          "answer_passage": 0.5418041804180418
+        },
+        "2": {
+          "questions": 1050,
+          "complete": 0.48984126984126986,
+          "recall": 0.7249206349206347,
+          "support_f1": 0.41424036281178817,
+          "answer_passage": 0.5777777777777776
+        },
+        "3": {
+          "questions": 580,
+          "complete": 0.10804597701149422,
+          "recall": 0.5369731800766278,
+          "support_f1": 0.4027298850574711,
+          "answer_passage": 0.5086206896551724
+        },
+        "4": {
+          "questions": 188,
+          "complete": 0.042553191489361694,
+          "recall": 0.48005319148936176,
+          "support_f1": 0.4267139479905435,
+          "answer_passage": 0.44326241134751776
+        }
+      }
+    },
+    "half": {
+      "threshold": 0.06720301136374474,
+      "requested": 909,
+      "metrics": {
+        "all": {
+          "questions": 1818,
+          "complete": 0.3166483314998165,
+          "recall": 0.6359094242757592,
+          "support_f1": 0.4095603343403089,
+          "answer_passage": 0.5363036303630363
+        },
+        "2": {
+          "questions": 1050,
+          "complete": 0.4822222222222223,
+          "recall": 0.7198412698412698,
+          "support_f1": 0.4113378684807224,
+          "answer_passage": 0.5688888888888889
+        },
+        "3": {
+          "questions": 580,
+          "complete": 0.1057471264367816,
+          "recall": 0.5350574712643673,
+          "support_f1": 0.4012931034482757,
+          "answer_passage": 0.5074712643678161
+        },
+        "4": {
+          "questions": 188,
+          "complete": 0.042553191489361694,
+          "recall": 0.47828014184397166,
+          "support_f1": 0.4251379038613079,
+          "answer_passage": 0.44326241134751776
+        }
+      }
+    }
+  },
+  "calibration_questions": 1818,
+  "rule": "retain 85% of both overall completeness and recall gains"
+}

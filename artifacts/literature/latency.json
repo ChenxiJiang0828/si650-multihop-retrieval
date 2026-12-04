@@ -1,0 +1,16 @@
+{
+  "systems": {
+    "legacy:paired": {
+      "p50": 72.20660051098093,
+      "p95": 86.42678202013485
+    },
+    "both:listwise": {
+      "p50": 108.32925251452252,
+      "p95": 121.94849047809839
+    }
+  },
+  "queries": 64,
+  "warmup": 4,
+  "device": "NVIDIA GeForce RTX 2080 Ti",
+  "unit": "milliseconds per query"
+}

@@ -1,0 +1,48 @@
+{
+  "changed_set_counts": {
+    "sets_changed": 56,
+    "complete_added": 11,
+    "complete_lost": 0,
+    "f1_up": 11,
+    "f1_down": 2,
+    "f1_equal": 43
+  },
+  "corrected_examples": [
+    {
+      "id": "3hop1__142044_538202_84283",
+      "hop": 3,
+      "question": "Who is the owner of the record label of the performer responsible for the album Just Got Started Lovin' You?",
+      "search": "Who is the owner of Warner Bros. Records?",
+      "before": "Warner Bros. Records",
+      "after": "Warner Music Group",
+      "gold": "Warner Music Group",
+      "new_support_titles": [
+        "Warner Records"
+      ]
+    },
+    {
+      "id": "3hop1__480375_709625_84283",
+      "hop": 3,
+      "question": "Who is the owner of the record label of the Please Remember Me performer?",
+      "search": "Who is the owner of Warner Bros. Records?",
+      "before": "Warner Bros. Records",
+      "after": "Warner Music Group",
+      "gold": "Warner Music Group",
+      "new_support_titles": [
+        "Warner Records"
+      ]
+    },
+    {
+      "id": "3hop1__829944_474097_84283",
+      "hop": 3,
+      "question": "Who is the owner of the record label that the performer of Better Than Me is signed with?",
+      "search": "Who is the owner of Warner Bros. Records?",
+      "before": "Warner Bros. Records",
+      "after": "Warner Music Group",
+      "gold": "Warner Music Group",
+      "new_support_titles": [
+        "Warner Records"
+      ]
+    }
+  ]
+}

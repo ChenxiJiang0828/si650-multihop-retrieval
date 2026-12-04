@@ -1,0 +1,5 @@
+{
+  "chosen": "qwen35b_short",
+  "calibration_questions": 1818,
+  "criterion": "Answer F1 then EM"
+}

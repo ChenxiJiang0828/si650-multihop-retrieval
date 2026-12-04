@@ -1,0 +1,11 @@
+{
+  "questions": 360,
+  "valid": 360,
+  "questions_with_citations": 323,
+  "mean_precision": 0.6260061919504644,
+  "random_expected_precision": 0.30959752321981426,
+  "recall_of_available_gold": 0.7762116716122651,
+  "all_gold_cited": 0.21666666666666667,
+  "mean_generation_tokens": 33.047222222222224,
+  "advance": false
+}

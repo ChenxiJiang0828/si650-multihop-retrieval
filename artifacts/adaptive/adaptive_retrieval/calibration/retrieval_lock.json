@@ -1,0 +1,9 @@
+{
+  "chosen": "anchored_blend",
+  "eligible": [
+    "original",
+    "blend",
+    "anchored_blend"
+  ],
+  "selection": "mean complete across hop counts, with overall Complete@5 at least the original"
+}

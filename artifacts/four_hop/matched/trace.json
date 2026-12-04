@@ -1,0 +1,24 @@
+{
+  "questions": 2417,
+  "called": 2417,
+  "slot_count": 5161,
+  "slots_per_question": {
+    "2": 1115,
+    "1": 393,
+    "4": 222,
+    "3": 550,
+    "0": 137
+  },
+  "new_anchor": 72,
+  "prior_search": 2076,
+  "checks": {
+    "citation_rebound": 2136,
+    "inconsistent": 920,
+    "duplicate_within_trace": 37,
+    "accepted": 3025,
+    "ungrounded": 114,
+    "invalid_trace": 54
+  },
+  "clip": 180,
+  "strict_citations": false
+}

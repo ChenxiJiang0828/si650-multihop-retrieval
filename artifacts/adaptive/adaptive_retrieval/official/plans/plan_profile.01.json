@@ -1,0 +1,20 @@
+{
+  "shard": 1,
+  "shards": 4,
+  "range": [
+    604,
+    1208
+  ],
+  "questions": 604,
+  "statuses": {
+    "planned": 385,
+    "skip": 120,
+    "inconsistent": 78,
+    "ungrounded": 5,
+    "format": 2,
+    "ready": 14
+  },
+  "seconds": 281.23794012796134,
+  "peak_mib": 9440.23291015625,
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+}

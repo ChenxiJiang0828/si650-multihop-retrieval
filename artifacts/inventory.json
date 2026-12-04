@@ -1,0 +1,41 @@
+{
+  "corpus_passages": 101958,
+  "paragraph_occurrences": 447039,
+  "archive_sha256": "98f839bf2fd5319f5c688aed77901a6d5c30b3b9f9f691ab9a8ecafb045ee0cd",
+  "split_sha256": {
+    "musique_ans_v1.0_train.jsonl": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+    "musique_ans_v1.0_dev.jsonl": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b"
+  },
+  "official": {
+    "train": {
+      "2": 14376,
+      "3": 4387,
+      "4": 1175
+    },
+    "dev": {
+      "2": 1252,
+      "3": 760,
+      "4": 405
+    }
+  },
+  "dev_groups": 544,
+  "largest_dev_group": 58,
+  "dev_supports": 6404,
+  "tune_manifest": "reconstructed seed 650",
+  "train": {
+    "2": 4326,
+    "3": 1320,
+    "4": 354
+  },
+  "tune": {
+    "2": 1726,
+    "3": 248,
+    "4": 55
+  },
+  "dev": {
+    "2": 1252,
+    "3": 760,
+    "4": 405
+  },
+  "document_tokens_median": 65.0
+}

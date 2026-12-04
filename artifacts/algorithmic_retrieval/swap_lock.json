@@ -1,0 +1,4 @@
+{
+  "chosen": "prior",
+  "criteria": "calibration F1 gain at least 0.5 points with positive paired interval and no retrieval loss"
+}

@@ -1,0 +1,7 @@
+{
+  "model": "ggml-org/Qwen3.8-27B-GGUF",
+  "revision": "efbb3b1f70a21d97fd4495240648405f7228554f",
+  "file": "Qwen3.8-27B-Q4_K_M.gguf",
+  "bytes": 18973870528,
+  "sha256": "c600de0300ae8a0eb3a6c0b8b5561b8b96f16bd2c863c2a66c42de29d391a747"
+}

@@ -1,0 +1,48 @@
+{
+  "missing_supports_by_hop": {
+    "2": {
+      "supports_absent_from_prior_pool": 149,
+      "shortlisted_by_relation_search": 26,
+      "verified_positive": 9,
+      "admitted_to_pool": 9,
+      "selected_in_final_five": 8
+    },
+    "3": {
+      "supports_absent_from_prior_pool": 287,
+      "shortlisted_by_relation_search": 53,
+      "verified_positive": 18,
+      "admitted_to_pool": 18,
+      "selected_in_final_five": 9
+    },
+    "4": {
+      "supports_absent_from_prior_pool": 495,
+      "shortlisted_by_relation_search": 73,
+      "verified_positive": 27,
+      "admitted_to_pool": 27,
+      "selected_in_final_five": 14
+    }
+  },
+  "accepted_relations_per_question": {
+    "2": {
+      "2": 811,
+      "1": 283,
+      "4": 22,
+      "3": 83,
+      "0": 53
+    },
+    "3": {
+      "3": 330,
+      "2": 225,
+      "4": 79,
+      "0": 46,
+      "1": 80
+    },
+    "4": {
+      "3": 137,
+      "4": 121,
+      "1": 30,
+      "0": 38,
+      "2": 79
+    }
+  }
+}

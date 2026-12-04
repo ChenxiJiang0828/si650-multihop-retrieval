@@ -1,0 +1,8 @@
+{
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "token_cap": 192,
+  "query_instruction": "Given a multi-hop question, retrieve a passage that provides supporting evidence for answering the question.",
+  "pooling": "normalized last non-padding token",
+  "storage_dtype": "float16"
+}

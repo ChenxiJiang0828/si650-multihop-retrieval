@@ -1,0 +1,69 @@
+{
+  "source": "Voyager SI650 project runs",
+  "archives": {
+    "2026-11-23-original": {
+      "file": "2026-11-23-original.zip",
+      "members": 108,
+      "bytes": 35962266,
+      "source_date": "2026-11-23",
+      "sha256": "0f6b4c41a73c7be3422dca6ce64f0e9af47f44978922f479781f74a05afa8365"
+    },
+    "2026-11-24-revision": {
+      "file": "2026-11-24-revision.zip",
+      "members": 137,
+      "bytes": 32062193,
+      "source_date": "2026-11-24",
+      "sha256": "140ff0c744ae1ac28967ce18f915f60768b90a842f6758db9f47daa0da66e443"
+    },
+    "2026-11-24-adaptive": {
+      "file": "2026-11-24-adaptive.zip",
+      "members": 302,
+      "bytes": 34851055,
+      "source_date": "2026-11-24",
+      "sha256": "eb3092175f64504cdc6f940fbb7cb0c08902d557cdc6a179e6b2522a313b7f78"
+    },
+    "2026-11-24-frontier": {
+      "file": "2026-11-24-frontier.zip",
+      "members": 446,
+      "bytes": 20223438,
+      "source_date": "2026-11-24",
+      "sha256": "4b222f20203277dfb4182367afb150a394e10af2ca48458f8ae0b29c9e1d3d88"
+    },
+    "2026-11-24-iterative": {
+      "file": "2026-11-24-iterative.zip",
+      "members": 266,
+      "bytes": 32614547,
+      "source_date": "2026-11-24",
+      "sha256": "345a2935892fa8daf0ca35880269dd6462f6e7e23c99e8c6552d6a84e3ca0ac0"
+    },
+    "2026-11-24-literature": {
+      "file": "2026-11-24-literature.zip",
+      "members": 155,
+      "bytes": 57056828,
+      "source_date": "2026-11-24",
+      "sha256": "2ac0f8a504edf4422fc8a545b45a98e7ed86c36420352b5d1bfb1c2425ab6622"
+    },
+    "2026-11-24-benchmarks": {
+      "file": "2026-11-24-benchmarks.zip",
+      "members": 211,
+      "bytes": 13263862,
+      "source_date": "2026-11-24",
+      "sha256": "206e5d2ec3e8da48f19fb4f9c03363203fee11985729cbf86e9f08bb162005fa"
+    },
+    "2026-11-26-algorithm": {
+      "file": "2026-11-26-algorithm.zip",
+      "members": 230,
+      "bytes": 5597666,
+      "source_date": "2026-11-26",
+      "sha256": "2422b39b860ad254e41b1bbbcc5c2d0ac7d149d382c3746b8f7464eb1a52ed27"
+    },
+    "2026-12-02-four-hop": {
+      "file": "2026-12-02-four-hop.zip",
+      "members": 226,
+      "bytes": 2384481,
+      "source_date": "2026-12-02",
+      "sha256": "8854546e0178f61cf288efc8754522c2cfb5fe1241e6ffbb75c0b5b7489bfb62"
+    }
+  },
+  "machine_specific_paths": "Local account paths in text records use portable placeholders."
+}

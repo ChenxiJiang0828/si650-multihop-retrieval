@@ -1,0 +1,32 @@
+{
+  "chosen": "marginal_exact",
+  "cohort": "revision calibration",
+  "rule": "macro hop Complete@5, with overall Complete@5 at least the reference",
+  "eligible": [
+    "reference",
+    "marginal_soft",
+    "marginal_exact"
+  ],
+  "priorities": {
+    "reference": [
+      0.15623263342999222,
+      0.23872387238723874,
+      0.5830735851362917
+    ],
+    "marginal_soft": [
+      0.1637036648848828,
+      0.2495416208287496,
+      0.5886658110255475
+    ],
+    "original_exact": [
+      0.1582588206065829,
+      0.23560689402273563,
+      0.578749541620829
+    ],
+    "marginal_exact": [
+      0.1640375455635911,
+      0.24789145581224795,
+      0.5847084708470852
+    ]
+  }
+}

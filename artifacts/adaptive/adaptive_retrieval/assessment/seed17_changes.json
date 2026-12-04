@@ -1,0 +1,26 @@
+{
+  "by_hop": {
+    "2_hop_gained": 130,
+    "2_hop_lost": 18,
+    "3_hop_gained": 24,
+    "3_hop_lost": 2
+  },
+  "examples": {
+    "gained": {
+      "question": "Who became the founder of public relations after dropping out of the college that employed the man who declared the American frontier \"closed\" in 1893?",
+      "search": "Where did Frederick Jackson Turner work when he declared the American frontier \"closed\" in 1893?",
+      "recovered_titles": [
+        "Great Plains"
+      ],
+      "omitted_titles": []
+    },
+    "lost": {
+      "question": "What are the notes issued by the agency that controls the monetary policy in the major wester power that is exempt from charges or claims of genocide against itself?",
+      "search": "What are the notes issued by the United States government?",
+      "recovered_titles": [],
+      "omitted_titles": [
+        "United States dollar"
+      ]
+    }
+  }
+}

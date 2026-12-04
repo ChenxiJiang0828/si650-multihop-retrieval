@@ -1,0 +1,96 @@
+\subsection{Second Search and Reader Robustness}
+\label{sec:second-search}
+A second planning call reads the first search's five selected passages.
+It can seek another missing relation through a name copied from those
+passages. We reject repeats of the earlier query, retain the incumbent
+set and score the new and existing sets in the same 60-passage pool.
+A replacement requires a new target with positive sub-question
+relevance, its anchor, and a score more than 0.08 above the incumbent.
+Calibration selects a weight of 1.00 for the second relation by
+three- and four-hop macro Complete@5 with overall completeness and
+recall guards.
+
+The planner accepts 156 searches on 1,818 calibration questions.
+It repeats the earlier query on 940, which limits the impact of an
+extra call. Calibration Complete@5 rises from 29.85\% to 30.31\%
+(paired gain +0.46 points, 95\% interval [+0.20, +0.81]).
+On the development-only replay the change is 33.64\% to 34.08\%
+([+0.10, +0.96]), and Recall@5 increases to 65.41\%.
+Complete@5 rises from 16.23\% to 16.89\% on three-hop questions and
+from 1.15\% to 1.32\% on four-hop questions.
+
+We compare Qwen3.8-27B in Q4\_K\_M with the incumbent Qwen3.6-35B-A3B
+on the same five passages and 360 calibration questions~\cite{qwen38}.
+The 27B model scores 45.10\% F1, versus 44.84\% for the incumbent
+(paired +0.26 points, [$-3.20$, +5.89]). The measured generation
+rates per two-GPU replica are 0.62 and 1.87 questions per second.
+The models' answers disagree on 153 questions. In 14 of these,
+only the 27B answer is present in the input text after normalization.
+We test a selective fallback on the other 1,458 calibration questions.
+It calls the 27B model when the 35B answer is absent from the text
+and accepts a valid alternative that appears in an input passage.
+
+On the 360-question panel, moving the strongest whole-question
+passage to the end reaches 45.64\% F1 (paired +0.80 points,
+[$-0.56$, +3.49]). Moving it to the start reaches 43.37\%.
+This panel's evidence precedes grounded repair. We also test
+placing the anchor and target together on the repaired evidence,
+motivated by the effect of context order on multi-hop QA~\cite{yu2025}.
+
+\begin{table}[H]
+\centering\small
+\caption{First- and second-search results on all 2,417 official questions.
+The same 35B reader receives five passages in both conditions.}
+\label{tab:second-search}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Recall@5 (\%)} & \multicolumn{2}{c}{Complete@5 (\%)}
+  & \multicolumn{2}{c}{Answer F1 (\%)} \\
+Index & First & Second & First & Second & First & Second \\
+\midrule
+Development only & 65.21 & 65.41 & 33.64 & 34.08 & 46.88 & 47.05 \\
+Train and development & 59.26 & 59.46 & 27.75 & 28.11 & 41.33 & 41.60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired Complete@5 gain on the wider index is 0.36 points
+([+0.14, +0.62]). At the reader's seed, the new search changes 56 and
+71 sets on the two indices, respectively. The answer F1 gains are
+0.17 points ([$-0.01$, +0.37]) and 0.26 ([$-0.04$, +0.57]). The
+development-only result is 0.84 points behind G-reasoner's published
+47.89\% F1 under the shared question and corpus scope~\cite{greasoner}.
+With all changes since the earlier two-reader system, the wide-index
+F1 gain is 11.28 points ([+8.97, +13.76]).
+
+In one three-hop example, the earlier answer names Warner Bros.
+Records, the performer's label. The extra search for the label's
+owner retrieves the \emph{Warner Records} passage, and the same
+reader now identifies Warner Music Group. At this seed, 11
+development-only sets gain all annotated passages and none lose a
+complete set. The improvements cluster in several related questions,
+which motivates the source-group intervals.
+
+In a replay of planning budgets, retaining the second call only when
+the first set contains its anchor and one of its nominated targets
+uses 1,207 of 2,417 calls on development-only and 1,150 on the wide
+index. Complete@5 is 33.95\% and 28.08\%, respectively, with answer F1 of 47.00\% and 41.48\%. The replay
+counts calls using saved per-question decisions.
+
+The selective 27B fallback requests 264 answers and replaces 81 on the
+1,458-question confirmation panel. F1 moves from 44.61\% to 44.34\%
+(paired $-0.26$ points, [$-0.91$, +0.88]). We retain the 35B reader.
+
+On the 382 calibration questions with a positively scored anchor and
+target whose positions actually change, moving the pair to the end
+lowers F1 from 59.05\% to 57.17\% ([$-5.23$, +0.94] points for the
+paired change). The answer replay uses the original order.
+
+
+In a citation-first trial, the 35B reader selects passage numbers before
+producing a short answer. It returns valid answers on all 360 calibration
+questions and cites a passage on 323. Mean precision across these
+citations is 62.60\%, compared with 30.96\% expected from choosing
+equally sized subsets uniformly from the same retrieved sets.
+Answer F1 changes from 44.84\% to 41.61\% (paired $-3.23$ points,
+[$-5.79$, +0.65]). The primary reader keeps the answer-only format.

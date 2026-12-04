@@ -1,0 +1,5 @@
+{
+  "chosen": "both:listwise",
+  "criterion": "calibration mean Complete@5, then Recall@5",
+  "cohort": "source-disjoint revision calibration"
+}

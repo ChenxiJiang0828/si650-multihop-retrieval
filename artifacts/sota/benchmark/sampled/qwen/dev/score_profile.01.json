@@ -1,0 +1,12 @@
+{
+  "pairs": 19980,
+  "new_pairs": 15560,
+  "reused_pairs": 4420,
+  "questions": 333,
+  "shard": 1,
+  "seconds": 146.180950359907,
+  "token_cap": 256,
+  "instruction": "Find passages that supply any fact needed to answer this multi-hop question.",
+  "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+  "max_cuda_mib": 3305.9990234375
+}

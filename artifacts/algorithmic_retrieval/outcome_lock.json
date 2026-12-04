@@ -1,0 +1,7 @@
+{
+  "chosen": "learned_40_gate",
+  "questions": 1818,
+  "seed_count": 3,
+  "module": "chain_outcome",
+  "criterion": "maximum hop-macro Complete@5 without overall recall or completeness loss"
+}

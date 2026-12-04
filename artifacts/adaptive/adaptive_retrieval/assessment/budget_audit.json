@@ -1,0 +1,19 @@
+{
+  "questions": 2451,
+  "planner_calls": 2451,
+  "additional_searches": 1583,
+  "mean_new_pool_documents": 5.16687066503468,
+  "max_new_pool_documents": 8,
+  "mean_new_proposals": 10.198694410444716,
+  "max_new_proposals": 17,
+  "passage_and_proposal_limit_per_pass": [
+    60,
+    32
+  ],
+  "returned_passages": 5,
+  "preliminary_scores_from_seeds": [
+    17,
+    29,
+    43
+  ]
+}

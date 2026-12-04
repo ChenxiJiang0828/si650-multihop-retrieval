@@ -1,0 +1,8 @@
+{
+  "questions": 1000,
+  "raw_logicrag_passages": 11656,
+  "raw_hipporag_passages": 11656,
+  "logicrag_source": "https://raw.githubusercontent.com/chensyCN/LogicRAG/72a298c95ffd75890c7f9c28fd1c094201f669a7/dataset/musique.json",
+  "matching_question_ids_and_text": true,
+  "matching_normalized_title_text_passages": true
+}
