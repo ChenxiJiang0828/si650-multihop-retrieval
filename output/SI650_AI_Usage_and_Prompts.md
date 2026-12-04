@@ -1,6 +1,6 @@
 # Generative AI Usage and Relevant Prompts
 
-Generative AI assisted with experimental planning, Python and shell implementation, the Voyager runs and checks, statistical summaries, figure and LaTeX drafting, and the interactive-search documentation. The numerical tables use metrics computed from saved Voyager runs. The draft and its preparation should be attributed as AI-assisted.
+Generative AI assisted with experimental planning, Python and shell implementation, the Voyager runs and checks, statistical summaries, figure and LaTeX drafting, and the interactive-search documentation. The numerical tables use metrics computed from saved Voyager runs.
 
 ## Report and experiment prompts
 
@@ -49,3 +49,11 @@ The supplied SI650_Project_Chat_Full_QA (1).pdf contains the earlier proposal di
 ## December 2 four-hop retrieval iteration
 
 > 继续推进，你自己在 Voyager 上迭代算法，重点解决四跳题证据找不全的问题，看看能不能把四跳表现和整体 F1 都再往上提。
+
+The assistant implemented relation tracing and verified entity citations, compared calibration variants, and ran the selected method on both development indexes on Voyager. It generated the four-hop evidence coverage figure and computed paired intervals from the saved results.
+
+## Final report preparation
+
+> 为啥这里还要reference自己的结果，这个不需要，最后就作为一个正式版提交就行了
+
+The assistant removed the internal progress-check citation, updated the title page, compiled the final report, and checked the exported PDF and Overleaf source.

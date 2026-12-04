@@ -96,7 +96,7 @@ frozen systems. The official test split stays outside the experiment.
 
 \section{Methods}
 \subsection{Passage Retrieval and Candidate Sets}
-The progress-check BM25 baseline \cite{progress} indexes the title and text once each
+The BM25 baseline indexes the title and text once each
 using Unicode word tokens and case folding. We retain $k_1=1.2$, $b=0.75$,
 $\log(1+(N-df+0.5)/(df+0.5))$ IDF, one contribution per distinct query term, and
 first-occurrence passage order for ties. Whole-corpus random and BM25-pool random
@@ -287,7 +287,6 @@ hardware.
 
 \begin{thebibliography}{10}
 \small
-\bibitem{progress} Tianyu Bai and Chenxi Jiang. 2026. \emph{Robust Evidence-Set Reranking for Multi-Hop Retrieval}. SI 650 / EECS 549 project progress check.
 \bibitem{musique} Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal. 2022. \href{https://aclanthology.org/2022.tacl-1.31/}{MuSiQue: Multihop Questions via Single-hop Question Composition}. TACL, 10:539--554.
 \bibitem{hotpot} Zhilin Yang et al. 2018. \href{https://aclanthology.org/D18-1259/}{HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering}. EMNLP.
 \bibitem{twowiki} Xanh Ho, Anh-Khoa Duong Nguyen, Saku Sugawara, and Akiko Aizawa. 2020. \href{https://aclanthology.org/2020.coling-main.580/}{Constructing a Multi-hop QA Dataset for Comprehensive Evaluation of Reasoning Steps}. COLING.

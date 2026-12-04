@@ -11,7 +11,7 @@ The relation-tracing replay uses 2,417 development questions, including 405 four
 | Development only | 48.48% → 50.66% | 29.30% → 30.60% | 2.30% → 3.13% |
 | Train and development | 43.53% → 45.83% | 21.99% → 22.70% | 1.40% → 2.55% |
 
-The [latest report PDF](output/pdf/SI650_Final_Report_Four_Hop_Revision.pdf) includes the methods, paired intervals, and error analysis. The [Overleaf source](output/SI650_Four_Hop_Overleaf.zip), [code and demo bundle](output/SI650_Four_Hop_Code_and_Demo.zip), and [experiment notes](report/four_hop_retrieval.md) are available alongside the report.
+The [final project report PDF](output/pdf/SI650_Final_Project_Report.pdf) includes the methods, paired intervals, and error analysis. The [Overleaf source](output/SI650_Final_Project_Report_Overleaf.zip), [code and demo bundle](output/SI650_Four_Hop_Code_and_Demo.zip), and [experiment notes](report/four_hop_retrieval.md) are available alongside the report.
 
 The repository also includes [earlier reports](output/pdf), [experiment receipts](artifacts), [Voyager run archives](artifacts/voyager/README.md) and [four-hop per-question results](artifacts/four_hop/replay/), and [generative AI usage and relevant prompts](output/SI650_AI_Usage_and_Prompts.md).
 
@@ -194,7 +194,7 @@ the matched and wide stages. scripts/frontier_replay.sh consumes the
 frozen reader choice and recomputes only changed prompts against each
 saved scope. The model weights and runtime cache live on Voyager shared
 memory. The artifacts directory retains the model revisions and checksums.
-The updated draft's Overleaf entry point is report/revision/main.tex.
+The final report uses report/revision/main.tex as its Overleaf entry point.
 The selected outcomes and paired comparisons are archived in artifacts/frontier/.
 
 ## Second-search and reader controls
@@ -291,7 +291,7 @@ This project tests whether cross-passage attention and one-support replacements 
 
 ## Results and source
 
-- The Overleaf entry point is report/main.tex. The tables in report/results.tex come from the measured Voyager summaries.
+- The original benchmark report uses report/main.tex. The tables in report/results.tex come from the measured Voyager summaries.
 - Voyager project directory is ~/si650_evidence_sets_20261123. Its artifacts directory contains corpus and data receipts, the frozen candidate settings and lists, pair audits, checkpoints, per-question outputs, and fit logs.
 - The workspace artifacts directory holds copies of the decision and evaluation summaries. main_metrics.csv contains the main results overall and by hop. results.json also contains source-component bootstrap intervals, transfer, diagnostics, run profiles, and selected failure cases.
 
@@ -321,4 +321,4 @@ CUDA_VISIBLE_DEVICES=0 python3 -m si650.timing .runtime/work .runtime/cache arti
 python3 scripts/report_tables.py artifacts report/results.tex
 ~~~
 
-The GPU arguments are comma-separated CUDA device indices. The scripts default to the persistent .runtime directory after a shared-memory cleanup interrupted an earlier preparation attempt. The first command rebuilds the corpus and ranks and fetches the pinned models. The second command extracts the frozen pair features, checks one small independent and joint fit, and runs the 18 full fits. The reader command evaluates seven evidence systems on the complete dev cohort. Build the draft with main.tex as the entry point in Overleaf or run tectonic main.tex from report/.
+The GPU arguments are comma-separated CUDA device indices. The scripts default to the persistent .runtime directory after a shared-memory cleanup interrupted an earlier preparation attempt. The first command rebuilds the corpus and ranks and fetches the pinned models. The second command extracts the frozen pair features, checks one small independent and joint fit, and runs the 18 full fits. The reader command evaluates seven evidence systems on the complete dev cohort. Run tectonic main.tex from report/revision/ to build the final report.
