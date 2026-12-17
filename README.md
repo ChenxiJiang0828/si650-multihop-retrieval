@@ -1,39 +1,66 @@
-# SI 650 Evidence Set Reranking
+# Robust Evidence-Set Reranking for Multi-Hop Retrieval
 
-This project tests multi-hop retrieval under a fixed budget of five passages on the MuSiQue-Answerable v1.0 corpus. The revision compares candidate generators and rerankers on a source-group-disjoint assessment. The original benchmark uses 2,417 official development questions.
+Tianyu Bai and Chenxi Jiang
 
-## Latest Results
+SI 650 / EECS 549, Fall 2026
 
-The relation-tracing replay uses 2,417 development questions, including 405 four-hop questions. Both systems use the same Qwen3.6-35B-A3B reader and five-passage limit.
+We test whether evidence-set reranking can return all supporting passages for multi-hop questions within a five-passage budget on MuSiQue-Answerable.
 
-| MuSiQue index | Overall answer F1 | Four-hop answer F1 | Four-hop Complete@5 |
-| --- | ---: | ---: | ---: |
-| Development only | 48.48% → 50.66% | 29.30% → 30.60% | 2.30% → 3.13% |
-| Train and development | 43.53% → 45.83% | 21.99% → 22.70% | 1.40% → 2.55% |
+## Submission files
 
-The [final project report PDF](output/pdf/SI650_Final_Project_Report.pdf) includes the methods, paired intervals, and error analysis. The [Overleaf source](output/SI650_Final_Project_Report_Overleaf.zip), [code and demo bundle](output/SI650_Four_Hop_Code_and_Demo.zip), and [experiment notes](report/four_hop_retrieval.md) are available alongside the report.
-
-The repository also includes [earlier reports](output/pdf), [experiment receipts](artifacts), [Voyager run archives](artifacts/voyager/README.md) and [four-hop per-question results](artifacts/four_hop/replay/), and [generative AI usage and relevant prompts](output/SI650_AI_Usage_and_Prompts.md).
-
-MuSiQue was introduced by Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal. The upstream data release is available under CC BY 4.0. This project uses its annotations to evaluate retrieval and generate derived experiment results. [Paper](https://aclanthology.org/2022.tacl-1.31/) · [Data release and license](https://github.com/StonyBrookNLP/musique#data)
+- [Final project report](output/pdf/SI650_Final_Project_Report.pdf)
+- [Code and interactive demo ZIP](output/SI650_Four_Hop_Code_and_Demo.zip)
+- [Presentation deck](output/SI650_Project_Presentation.pptx)
+- [Video narration transcript](output/SI650_Video_Transcript.txt)
+- [Generative AI usage and prompts](output/SI650_AI_Usage_and_Prompts.md)
 
 ## Interactive search
 
-The interactive demo runs the literature-informed retrieval stage. The four-hop relation-tracing experiments use the Voyager replay commands below.
+Extract the course code ZIP and run the commands below from the folder containing this README, `si650/`, `scripts/`, and `demo/`. The package includes the trained retrieval adapter and rerankers used by the interactive demo.
 
-The demo/ directory supplies the seed-17 retrieval adapter and rerankers, the calibration choices, and the source-group manifest in demo/. It requires Linux, Python 3.11 or 3.12, and a CUDA GPU. Voyager runs use Python 3.12, NumPy 1.26.4, PyTorch 2.8.0 with CUDA 12.8, and Transformers 4.57.1. Install the CUDA build of PyTorch appropriate to the machine before the commands below.
+### 1. Install the runtime
 
-Download the official archive from the [authors' release page](https://github.com/StonyBrookNLP/musique#data) and put it at data/musique_v1.0.zip. Its SHA-256 is 98f839bf2fd5319f5c688aed77901a6d5c30b3b9f9f691ab9a8ecafb045ee0cd. The preparation script verifies the digest, fetches the pinned encoders, and builds the corpus and indexes once.
+Use Linux, Python 3.11 or 3.12, and an NVIDIA CUDA GPU. This setup uses the same package versions as the Voyager demo. Choose a [PyTorch CUDA build](https://pytorch.org/get-started/previous-versions/#v280) supported by your driver if you use a different GPU environment.
 
 ~~~bash
-python3 -m pip install numpy==1.26.4 transformers==4.57.1
-CUDA_VISIBLE_DEVICES=0 bash scripts/literature_demo_prepare.sh
-export HF_HOME="$PWD/.runtime/hf" HF_HUB_CACHE="$PWD/.runtime/hf/hub"
-CUDA_VISIBLE_DEVICES=0 python3 -m si650.literature_search \
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install numpy==1.26.4 transformers==4.57.1
+python -c "import torch; assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))"
+~~~
+
+### 2. Download MuSiQue and build the indexes
+
+Download the official MuSiQue v1.0 ZIP from the [dataset authors](https://github.com/StonyBrookNLP/musique#data) and save it as `data/musique_v1.0.zip`. The preparation script checks the release hash. The first run downloads the pinned MiniLM and Qwen encoders, builds the shared paragraph collection, and writes both indexes under `.runtime/`.
+
+~~~bash
+mkdir -p data
+export HF_HOME="$PWD/.runtime/hf"
+export HF_HUB_CACHE="$HF_HOME/hub"
+bash scripts/literature_demo_prepare.sh data/musique_v1.0.zip
+~~~
+
+### 3. Enter questions
+
+From the same shell, start the system.
+
+~~~bash
+python3 -m si650.literature_search \
   .runtime/work .runtime/cache .runtime/literature demo/literature demo
 ~~~
 
-Type a question at the prompt. An empty line ends the session. Each response gives the titles, global IDs, pool ranks, and texts of five distinct passages. Pass --query with a quoted question for a single JSON response. The command defaults to the calibration-selected listwise head. Use --system both:context for the exploratory pool-context head or --system legacy:paired for the matched revision baseline.
+At the `question>` prompt, enter a question such as `In which borough was Callum McManaman born?`. The system prints the title, passage ID, candidate-pool rank, and text of each of the five returned passages. Press Enter on an empty line to quit. A saved example is included at `artifacts/literature/demo.json`.
+
+To run one query and exit, add `--query` to the same command.
+
+~~~bash
+python3 -m si650.literature_search \
+  .runtime/work .runtime/cache .runtime/literature demo/literature demo \
+  --query "In which borough was Callum McManaman born?"
+~~~
+
+To start again in a new shell, activate `.venv`, set `HF_HOME` and `HF_HUB_CACHE`, and run step 3. Reuse the indexes under `.runtime/`. The interactive system uses the calibration-selected listwise reranker. The final four-hop relation-tracing and answer-generation runs are batch experiments with separate [Voyager replay instructions](https://github.com/ChenxiJiang0828/si650-multihop-retrieval#four-hop-evidence-recovery).
 
 ### Voyager quick start
 
@@ -48,6 +75,22 @@ CUDA_VISIBLE_DEVICES=0 python3 -m si650.literature_search \
 ~~~
 
 The literature query interface uses the same passage and proposal budgets as the report. The measured results and example outputs are in artifacts/literature in the course bundle.
+
+## Latest Results
+
+The relation-tracing replay uses 2,417 development questions, including 405 four-hop questions. Both systems use the same Qwen3.6-35B-A3B reader and five-passage limit.
+
+| MuSiQue index | Overall answer F1 | Four-hop answer F1 | Four-hop Complete@5 |
+| --- | ---: | ---: | ---: |
+| Development only | 48.48% → 50.66% | 29.30% → 30.60% | 2.30% → 3.13% |
+| Train and development | 43.53% → 45.83% | 21.99% → 22.70% | 1.40% → 2.55% |
+
+
+The repository also includes [earlier reports](output/pdf), [experiment receipts](artifacts), [Voyager run archives](artifacts/voyager/README.md) and [four-hop per-question results](artifacts/four_hop/replay/), and [generative AI usage and relevant prompts](output/SI650_AI_Usage_and_Prompts.md).
+
+MuSiQue was introduced by Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal. The upstream data release is available under CC BY 4.0. This project uses its annotations to evaluate retrieval and generate derived experiment results. [Paper](https://aclanthology.org/2022.tacl-1.31/) · [Data release and license](https://github.com/StonyBrookNLP/musique#data)
+
+The [four-hop experiment notes](report/four_hop_retrieval.md) describe the replay and error analysis. The [Overleaf source](output/SI650_Final_Project_Report_Overleaf.zip) contains the final report sources.
 
 ## Experiments and report
 

@@ -1,0 +1,39 @@
+SI 650 / EECS 549 Project Video
+Robust Evidence-Set Reranking for Multi-Hop Retrieval
+Tianyu Bai and Chenxi Jiang
+
+Recording target about 3 minutes 35 seconds, including slide changes.
+The time ranges and screen cues are for the presenter.
+
+0:00–0:14    Slide 1    Opening
+[Advance after the opening question.]
+
+We study how search can find all the evidence a multi-hop question needs. Our project looks at how to give the answer model a complete chain within a small reading budget.
+
+0:14–1:08    Slide 2    Multi-hop questions need connected evidence
+[Follow the example from the novel to its author and birth year. Then point to Complete@5 and the shared five-passage budget.]
+
+Suppose we ask what year the author of Pride and Prejudice was born. One passage names Jane Austen as the author. Another gives her birth year, 1775. Those two facts form the evidence chain. We rerank groups of passages by how well they cover the needed facts. The reader answers from the selected group.
+
+Complete at five is the share of questions where all the labeled evidence is in the five passages we return. Our longest questions need four passages, so five leaves one slot to spare. Both systems use that same reading budget.
+
+1:08–1:42    Slide 3    MuSiQue marks the evidence for each question
+[Point to the size of the shared index and the four-hop subset. Connect the dataset’s evidence labels to Complete@5.]
+
+MuSiQue-Answerable marks which passages support each question. We evaluate all 2,417 development questions, including 405 four-hop questions. They search one shared index of 21,099 unique paragraphs.
+
+These evidence labels let us check whether the reader received the whole chain for each question. We measure answer F1 separately.
+
+1:42–2:42    Slide 4    Grounded relation tracing and joint reranking
+[Start with the baseline state. Move from source verification to the highlighted relation matches, then to the replacement rule.]
+
+The two-query baseline supplies sixty candidates and a current set of five. Our planner proposes up to four relation queries, each with a copied entity and a source citation. Exact token matching verifies the source or rebinds the citation to a matching source. We discard ungrounded queries. Each verified relation gets its own hybrid retrieval and reranking pass.
+
+For each candidate set, maximum-weight matching assigns distinct target passages to the relations. A passage-grounded match earns credit when its source remains in the set. We add the weighted gain in joint coverage to the base score. The new set replaces the current five when it clears both calibrated thresholds.
+
+2:42–3:36    Slide 5    Complete evidence rarely reaches the reader
+[Follow the teal bars across the three stages. End on the right-hand interpretation.]
+
+Each pair of bars uses the same 405 four-hop questions. Complete evidence in the candidate pool rises from 23.70 to 27.16 percent. The middle bars count questions with a complete set among the initial proposals. Among the final five passages, complete coverage rises from 2.30 to 3.13 percent.
+
+Across all development questions, answer F1, a measure of word overlap, rises from 48.48 to 50.66 percent. The large drop from the pool to the final five tells us that even when we find all the evidence, we still need to group it and keep it in the passages we show the reader.
